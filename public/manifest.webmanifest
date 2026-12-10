@@ -1,0 +1,17 @@
+{
+  "name": "IntegrityEnv — Al Dhafra Environmental Compliance",
+  "short_name": "IntegrityEnv",
+  "description": "Tamper-evident SHA-256 environmental inspection ledger for Al Dhafra.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

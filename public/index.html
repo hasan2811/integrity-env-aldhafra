@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>IntegrityEnv — Al Dhafra Environmental Compliance</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#059669" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,22 +59,20 @@
     </div>
 
     <!-- Sticky Header (z-30) -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80 px-4 py-3 flex items-center justify-between no-print">
+    <header class="sticky top-0 z-30 bg-white border-b border-slate-200/70 px-4 py-3 flex items-center justify-between no-print">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
-          <i data-lucide="shield-check" class="w-5 h-5"></i>
-        </div>
+        <img src="/favicon.png" alt="IntegrityEnv Logo" class="w-9 h-9 rounded-xl shadow-xs object-cover" />
         <div>
-          <h1 class="font-poppins font-bold text-sm text-slate-900 leading-tight">IntegrityEnv</h1>
-          <p class="text-[11px] text-slate-500 font-medium">Al Dhafra Compliance Ledger</p>
+          <h1 class="font-poppins font-bold text-[15px] text-slate-900 leading-tight">IntegrityEnv</h1>
+          <p class="text-[11px] text-emerald-600 font-semibold">Environmental Compliance • Al Dhafra</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
         <div id="bgSyncIndicator" class="hidden items-center gap-1 bg-amber-50 border border-amber-200 text-amber-700 px-2 py-1 rounded-full text-[10px] font-bold animate-pulse">
           <i data-lucide="cloud-upload" class="w-3 h-3"></i> Syncing...
         </div>
-        <button id="btnRefresh" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center active:scale-95 transition" title="Refresh Ledger">
-          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+        <button id="btnNavGuide" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center active:scale-95 transition" title="Governance Guide">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
         </button>
       </div>
     </header>
@@ -144,18 +146,34 @@
 
       <!-- VIEW 2: LEDGER & VERIFIER -->
       <section id="view-ledger" class="hidden space-y-3">
-        <!-- Global Chain Integrity Banner -->
-        <div id="chainStatusBanner" class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-xs space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Cryptographic Audit Trail</p>
-              <p class="font-poppins font-bold text-sm text-slate-900" id="chainStatusTitle">Ready to Verify</p>
-            </div>
-            <button id="btnVerifyChain" class="px-3.5 py-2 bg-emerald-600 text-white text-xs font-semibold rounded-xl active:scale-95 transition flex items-center gap-1.5">
-              <i data-lucide="shield-check" class="w-4 h-4"></i> Verify Chain
+        <!-- Section Title + Circular Action Buttons (Reference Style) -->
+        <div class="flex items-center justify-between pt-1">
+          <div class="flex items-center gap-2">
+            <h2 class="font-poppins font-bold text-lg text-slate-900">Inspection Ledger</h2>
+            <span id="ledgerCountBadge" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">0</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnRefresh" class="w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-600 flex items-center justify-center shadow-xs active:scale-95 transition" title="Refresh Ledger">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            </button>
+            <button id="btnVerifyChain" class="w-10 h-10 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-sm active:scale-95 transition" title="Verify Chain Integrity">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
             </button>
           </div>
-          <p id="chainStatusDesc" class="text-xs text-slate-500">Click Verify Chain to recompute all SHA-256 links client-side.</p>
+        </div>
+
+        <!-- Status Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="ledgerFilterPills">
+          <button data-filter="ALL" class="filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-white shadow-sm shrink-0">All Records</button>
+          <button data-filter="PASS" class="filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 shrink-0 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Compliant</button>
+          <button data-filter="FAIL_MINOR" class="filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 shrink-0 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Minor</button>
+          <button data-filter="FAIL_MAJOR" class="filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 shrink-0 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Major</button>
+        </div>
+
+        <!-- Global Chain Integrity Banner -->
+        <div id="chainStatusBanner" class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-xs space-y-1">
+          <p class="font-poppins font-bold text-xs text-slate-900" id="chainStatusTitle">Ready to Verify</p>
+          <p id="chainStatusDesc" class="text-[11px] text-slate-500">Tap the emerald shield button above to recompute all SHA-256 links.</p>
         </div>
 
         <!-- Judge Demo Controls -->
@@ -169,14 +187,6 @@
               <i class="fa-solid fa-rotate-left mr-1"></i> Restore Authentic
             </button>
           </div>
-        </div>
-
-        <!-- Status Filter Pills -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="ledgerFilterPills">
-          <button data-filter="ALL" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shadow-sm shrink-0">All Records</button>
-          <button data-filter="PASS" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 shrink-0 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Compliant</button>
-          <button data-filter="FAIL_MINOR" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 shrink-0 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Minor</button>
-          <button data-filter="FAIL_MAJOR" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 shrink-0 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Major</button>
         </div>
 
         <!-- Ledger Feed -->
@@ -204,21 +214,18 @@
       </section>
     </main>
 
-    <!-- Floating Action Button (z-40) -->
-    <button id="fabInspect" class="absolute bottom-20 right-4 z-40 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg flex items-center justify-center active:scale-95 transition no-print" title="New Environmental Inspection">
-      <i data-lucide="plus" class="w-6 h-6"></i>
-    </button>
-
-    <!-- Bottom Navigation (z-40) -->
-    <nav class="sticky bottom-0 z-40 bg-white border-t border-slate-200/80 grid grid-cols-3 py-2 px-2 no-print">
-      <button data-nav="dispatch" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-emerald-600 font-semibold text-[11px]">
+    <!-- Bottom Navigation with Centered Floating + FAB (Reference Style) -->
+    <nav class="sticky bottom-0 z-40 bg-white border-t border-slate-200/80 grid grid-cols-3 items-center py-2 px-4 no-print">
+      <button data-nav="dispatch" class="nav-btn flex flex-col items-center gap-1 py-1 text-emerald-600 font-bold text-[10px] uppercase tracking-wide">
         <i data-lucide="compass" class="w-5 h-5"></i><span>Dispatch</span>
       </button>
-      <button data-nav="ledger" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-500 font-medium text-[11px]">
+      <div class="flex justify-center">
+        <button id="fabInspect" class="w-14 h-14 -mt-7 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg border-4 border-slate-50 flex items-center justify-center active:scale-95 transition" title="New Environmental Inspection">
+          <i data-lucide="plus" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <button data-nav="ledger" class="nav-btn flex flex-col items-center gap-1 py-1 text-slate-500 font-bold text-[10px] uppercase tracking-wide">
         <i data-lucide="blocks" class="w-5 h-5"></i><span>Ledger</span>
-      </button>
-      <button data-nav="guide" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-500 font-medium text-[11px]">
-        <i data-lucide="book-open" class="w-5 h-5"></i><span>Guide</span>
       </button>
     </nav>
 
@@ -508,12 +515,21 @@
     function renderLedger() {
       const feed = $('ledgerFeed');
       const list = [...state.records].reverse().filter((r) => state.filter === 'ALL' || getRecordSeverity(r) === state.filter);
+      if ($('ledgerCountBadge')) $('ledgerCountBadge').textContent = String(list.length);
       if (!list.length) {
         feed.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-7 text-center">
-            <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2"><i data-lucide="inbox" class="w-5 h-5"></i></div>
-            <p class="text-xs font-bold text-slate-700">No sealed records yet</p>
-            <p class="text-[11px] text-slate-500 mt-1">Tap + to run a geofenced environmental inspection.</p>
+          <div class="bg-white rounded-3xl border border-slate-200/80 p-8 text-center space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+              <i data-lucide="shield-check" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <p class="font-poppins text-sm font-bold text-slate-900">Belum ada catatan inspeksi</p>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Mulai inspeksi lingkungan terenkripsi atau reset filter untuk melihat semua catatan.</p>
+            </div>
+            <div class="flex items-center justify-center gap-2.5 pt-1">
+              <button type="button" onclick="document.querySelector('[data-filter=ALL]').click()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold active:scale-95 transition">Lihat Semua Data</button>
+              <button type="button" onclick="document.getElementById('fabInspect').click()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold active:scale-95 transition">+ Buat Laporan</button>
+            </div>
           </div>`;
         lucide.createIcons();
         return;
@@ -677,6 +693,7 @@
 
     // Event Bindings
     document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.nav)));
+    $('btnNavGuide').addEventListener('click', () => switchView('guide'));
     $('btnRefresh').addEventListener('click', fetchLedger);
 
     document.querySelectorAll('.filter-pill').forEach((p) => {
@@ -685,8 +702,8 @@
         document.querySelectorAll('.filter-pill').forEach((x) => {
           const active = x === p;
           x.className = active
-            ? 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shadow-sm shrink-0'
-            : 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 shrink-0 flex items-center gap-1.5';
+            ? 'filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-white shadow-sm shrink-0'
+            : 'filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 shrink-0 flex items-center gap-1.5';
         });
         renderLedger();
       });
