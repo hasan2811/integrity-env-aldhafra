@@ -7,6 +7,8 @@ binding = "DB"
 database_name = "integrity-env-db"
 database_id = "0d31d689-a4e2-415b-b5f5-92f7201abcdd"
 
-[[r2_buckets]]
-binding = "EVIDENCE_BUCKET"
-bucket_name = "integrity-env-evidence"
+# Uncomment after enabling R2 in Cloudflare Dashboard and creating bucket:
+# npx wrangler r2 bucket create integrity-env-evidence
+# [[r2_buckets]]
+# binding = "EVIDENCE_BUCKET"
+# bucket_name = "integrity-env-evidence"

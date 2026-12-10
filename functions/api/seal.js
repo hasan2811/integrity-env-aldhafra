@@ -65,23 +65,21 @@ export async function onRequestPost({ request, env }) {
       }
       evidenceHash = verifiedEvidence.evidenceHash;
 
-      if (!env.EVIDENCE_BUCKET) {
-        return errorJson('R2 bucket EVIDENCE_BUCKET is not configured.', 500);
+      if (env.EVIDENCE_BUCKET) {
+        const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
+        const safeId = recordId.replace(/[^a-zA-Z0-9_-]/g, '_');
+        evidenceR2Key = `${safeId}-${evidenceHash.slice(0, 12)}.${ext}`;
+
+        await env.EVIDENCE_BUCKET.put(evidenceR2Key, photoBuffer, {
+          httpMetadata: { contentType: mime },
+          customMetadata: {
+            recordId,
+            evidenceHash,
+            gpsCoords: verifiedEvidence.gpsCoords,
+            timestamp: verifiedEvidence.timestamp,
+          },
+        });
       }
-
-      const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
-      const safeId = recordId.replace(/[^a-zA-Z0-9_-]/g, '_');
-      evidenceR2Key = `${safeId}-${evidenceHash.slice(0, 12)}.${ext}`;
-
-      await env.EVIDENCE_BUCKET.put(evidenceR2Key, photoBuffer, {
-        httpMetadata: { contentType: mime },
-        customMetadata: {
-          recordId,
-          evidenceHash,
-          gpsCoords: verifiedEvidence.gpsCoords,
-          timestamp: verifiedEvidence.timestamp,
-        },
-      });
     }
 
     const latest = await env.DB.prepare('SELECT hash FROM ledger_records ORDER BY seq_id DESC LIMIT 1').first();
