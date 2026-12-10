@@ -5,7 +5,7 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "integrity-env-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "0d31d689-a4e2-415b-b5f5-92f7201abcdd"
 
 [[r2_buckets]]
 binding = "EVIDENCE_BUCKET"
