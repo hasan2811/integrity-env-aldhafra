@@ -1,0 +1,18 @@
+# Cloudflare / Wrangler
+.wrangler/
+.dev.vars
+.env
+.env.*
+wrangler.local.toml
+
+# Local AI Agent Skills
+.agent/
+
+# Node / Dependencies
+node_modules/
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

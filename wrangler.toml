@@ -1,0 +1,12 @@
+name = "integrity-env-aldhafra"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "integrity-env-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "EVIDENCE_BUCKET"
+bucket_name = "integrity-env-evidence"
