@@ -43,8 +43,11 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     @media print {
-      body { background: #fff !important; }
-      #appFrame { max-width: 100% !important; height: auto !important; box-shadow: none !important; }
+      body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      #appFrame { max-width: 100% !important; height: auto !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; overflow: visible !important; }
+      #appFrame > *:not(#certSheet) { display: none !important; }
+      #certSheet { position: static !important; display: block !important; background: #fff !important; padding: 0 !important; }
+      #certSheetInner { max-height: none !important; overflow: visible !important; border-radius: 0 !important; padding: 12px !important; box-shadow: none !important; }
       .no-print { display: none !important; }
     }
   </style>
@@ -101,7 +104,7 @@
               <i data-lucide="cpu" class="w-4 h-4"></i>
             </div>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Penugasan dihitung deterministik via <span class="font-mono text-[11px] font-semibold text-slate-800">SHA-256(Date || Hₙ₋₁ || Zone)</span> dengan aturan jeda rotasi (<em>cooldown</em>) untuk mencegah konflik kepentingan.
+              Assignments are computed deterministically via <span class="font-mono text-[11px] font-semibold text-slate-800">SHA-256(Date || Hₙ₋₁ || Zone)</span> with automated rotation cooldown rules to prevent conflicts of interest.
             </p>
           </div>
 
@@ -166,7 +169,7 @@
           </div>
 
           <div id="blindZoneBox" class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 text-xs text-slate-600 leading-relaxed">
-            <span class="font-semibold text-slate-800">Blind Dispatch Window:</span> Koordinat zona disamarkan hingga 30 menit sebelum jadwal inspeksi. Klik <em>Reveal Blind Window</em> untuk demo.
+            <span class="font-semibold text-slate-800">Blind Dispatch Window:</span> Zone coordinates remain masked until 30 minutes prior to inspection. Click <em>Reveal Blind Window</em> for demo.
           </div>
 
           <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-1.5 font-mono text-[11px]">
@@ -276,7 +279,7 @@
           <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">Integrity-by-Design</span>
           <h2 class="font-poppins font-bold text-lg text-slate-900 mt-2">Platform Architecture & User Guide</h2>
           <p class="text-xs text-slate-500 leading-relaxed mt-0.5">
-            Panduan lengkap cara kerja <strong>EcoProof (IntegrityEnv)</strong> dalam menjaga keutuhan data inspeksi lingkungan di wilayah Al Dhafra tanpa kompleksitas blockchain berat.
+            Complete guide to how <strong>EcoProof</strong> preserves environmental inspection data integrity across Al Dhafra without heavy blockchain overhead.
           </p>
         </div>
 
@@ -286,35 +289,35 @@
             <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
               <i data-lucide="play-circle" class="w-4 h-4"></i>
             </div>
-            <h3 class="font-poppins font-bold text-sm text-slate-900">Cara Penggunaan (4 Langkah Mudah)</h3>
+            <h3 class="font-poppins font-bold text-sm text-slate-900">How to Use (4 Simple Steps)</h3>
           </div>
           <div class="space-y-2.5 text-xs">
             <div class="flex gap-3 p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70">
               <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">1</span>
               <div>
                 <p class="font-bold text-slate-900">Verifiable Dispatch</p>
-                <p class="text-slate-600 leading-relaxed mt-0.5">Pilih zona & tanggal di tab <strong>Dispatch</strong>, lalu klik <em>Run Verifiable Dispatch</em> untuk memilih inspektor secara acak matematis (dengan aturan jeda rotasi 14/30/90 hari).</p>
+                <p class="text-slate-600 leading-relaxed mt-0.5">Select a zone and date in <strong>Dispatch</strong>, then tap <em>Run Verifiable Dispatch</em> to assign an inspector deterministically with rotation cooldown (14/30/90 days).</p>
               </div>
             </div>
             <div class="flex gap-3 p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70">
               <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">2</span>
               <div>
                 <p class="font-bold text-slate-900">Geofenced Check-In (100m)</p>
-                <p class="text-slate-600 leading-relaxed mt-0.5">Tekan tombol <strong>+</strong> di tengah bawah. Aktifkan GPS (atau klik <em>Simulate Lock</em> untuk demo) agar 12 item checklist terbuka.</p>
+                <p class="text-slate-600 leading-relaxed mt-0.5">Tap the center <strong>+</strong> button. Verify GPS coordinates (or tap <em>Simulate Lock</em> for demo) to unlock the 12-item checklist.</p>
               </div>
             </div>
             <div class="flex gap-3 p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70">
               <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">3</span>
               <div>
                 <p class="font-bold text-slate-900">Live Evidence & Dual Sign-Off</p>
-                <p class="text-slate-600 leading-relaxed mt-0.5">Isi checklist (atau klik <em>Sample Audit</em>), ambil foto kamera langsung untuk mengunci hash <span class="font-mono">H_img</span>, tanda tangani berdua (atau pilih <em>Refused to Sign</em>), lalu klik <em>Seal & Anchor Record</em>.</p>
+                <p class="text-slate-600 leading-relaxed mt-0.5">Complete the checklist (or tap <em>Sample Audit</em>), capture a live camera photo to lock <span class="font-mono">H_img</span>, sign jointly (or mark <em>Refused to Sign</em>), then tap <em>Seal & Anchor Record</em>.</p>
               </div>
             </div>
             <div class="flex gap-3 p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70">
               <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">4</span>
               <div>
-                <p class="font-bold text-slate-900">Verify Chain & Judge Tamper Demo</p>
-                <p class="text-slate-600 leading-relaxed mt-0.5">Buka tab <strong>Ledger</strong>, tekan ikon perisai hijau untuk memverifikasi rantai SHA-256. Uji ketahanan sistem dengan <em>Simulate DB Edit</em> lalu <em>Restore Authentic</em>.</p>
+                <p class="font-bold text-slate-900">Verify Chain & Generate PDF Report</p>
+                <p class="text-slate-600 leading-relaxed mt-0.5">Open <strong>Ledger</strong>, tap the emerald shield to verify the SHA-256 chain, test tamper detection with <em>Simulate DB Edit</em>, or open any record to generate a formal B&W PDF report with QR barcode.</p>
               </div>
             </div>
           </div>
@@ -326,15 +329,15 @@
           <div class="space-y-2 text-xs leading-relaxed">
             <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
               <p class="font-bold text-emerald-900">1. Al Dhafra Ecosystem</p>
-              <p class="text-emerald-800 mt-0.5">Temuan limbah, tumpahan kimia, emisi, dan air terkunci permanen terhadap manipulasi pasca-inspeksi.</p>
+              <p class="text-emerald-800 mt-0.5">Waste, spill, emissions, and water findings are cryptographically sealed against post-inspection alteration.</p>
             </div>
             <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
               <p class="font-bold text-slate-900">2. Honest Field Inspectors</p>
-              <p class="text-slate-600 mt-0.5">Rotasi acak SHA-256 + <em>cooldown</em> melindungi inspektor dari bias kedekatan dan tekanan eksternal.</p>
+              <p class="text-slate-600 mt-0.5">SHA-256 random rotation + cooldown protects inspectors from familiarity bias and external pressure.</p>
             </div>
             <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
               <p class="font-bold text-slate-900">3. Operators & Regulators</p>
-              <p class="text-slate-600 mt-0.5">Bukti kepatuhan & notis pelanggaran ber-QR Code dapat diverifikasi secara matematis dalam hitungan milidetik.</p>
+              <p class="text-slate-600 mt-0.5">Compliance certificates and violation notices with QR barcodes are mathematically verifiable in milliseconds.</p>
             </div>
           </div>
         </div>
@@ -369,8 +372,20 @@
             Hₙ = SHA-256(Hₙ₋₁ || Record_ID || Inspector_ID || Zone_ID || Canonical_Payload || H_img || SignOff || Timestamp)
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Setiap blok mengunci hash blok sebelumnya (<span class="font-mono text-slate-800">Hₙ₋₁</span>) dan hash foto bukti (<span class="font-mono text-slate-800">H_img</span>). Mengubah 1 huruf di database langsung memicu status <strong class="text-rose-600">TAMPER DETECTED</strong> saat verifikasi.
+            Every block locks the previous block hash (<span class="font-mono text-slate-800">Hₙ₋₁</span>) and evidence photo hash (<span class="font-mono text-slate-800">H_img</span>). Changing even 1 character in the database immediately triggers <strong class="text-rose-600">TAMPER DETECTED</strong> during verification.
           </p>
+        </div>
+
+        <!-- Direct Application Support (WhatsApp) -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-xs flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Application Support</p>
+            <p class="font-poppins font-bold text-sm text-slate-900 mt-0.5">Need Technical Assistance?</p>
+            <p class="font-mono text-[11px] text-slate-500 mt-0.5">WhatsApp: +971 50 286 1769</p>
+          </div>
+          <a href="https://wa.me/971502861769" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0 flex items-center gap-1.5 active:scale-95 transition">
+            <i class="fa-brands fa-whatsapp text-sm"></i><span>Chat Support</span>
+          </a>
         </div>
       </section>
     </main>
@@ -518,22 +533,24 @@
       </div>
     </div>
 
-    <!-- ACTION BOTTOM SHEET: CERTIFICATE / VIOLATION NOTICE (z-90) -->
+    <!-- ACTION BOTTOM SHEET: FORMAL B&W PDF REPORT / BARCODE (z-90) -->
     <div id="certSheet" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs z-[90] hidden flex-col justify-end">
-      <div class="bg-white rounded-t-[32px] p-5 max-h-[88dvh] overflow-y-auto space-y-3 slide-up">
-        <div class="flex items-center justify-between no-print">
-          <span id="certTypeBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Digital Certificate</span>
+      <div id="certSheetInner" class="bg-white rounded-t-[32px] p-5 max-h-[90dvh] overflow-y-auto space-y-3 slide-up text-black">
+        <div class="flex items-center justify-between no-print pb-2 border-b border-slate-200">
+          <span id="certTypeBadge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-900 text-white">Official B&W PDF Report</span>
           <button id="btnCloseCert" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
-        <div id="certContent" class="space-y-3 text-xs"></div>
-        <div class="flex justify-center py-2">
-          <div id="certQrBox" class="p-2 bg-white border border-slate-200 rounded-2xl"></div>
+        <div id="certContent" class="bg-white text-black space-y-3 text-[11px]"></div>
+        <div class="pt-1 flex items-center justify-between gap-2 no-print">
+          <a href="https://wa.me/971502861769" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-slate-600 hover:text-black flex items-center gap-1">
+            <i class="fa-brands fa-whatsapp"></i> Support: +971 50 286 1769
+          </a>
+          <button onclick="window.print()" class="px-4 py-2.5 bg-black text-white font-semibold text-xs rounded-xl active:scale-95 flex items-center gap-2">
+            <i data-lucide="printer" class="w-4 h-4"></i> Generate PDF / Print
+          </button>
         </div>
-        <button onclick="window.print()" class="w-full min-h-[48px] bg-slate-900 text-white font-semibold text-sm rounded-xl active:scale-95 no-print flex items-center justify-center gap-2">
-          <i data-lucide="printer" class="w-4 h-4"></i> Print / Save PDF
-        </button>
       </div>
     </div>
 
@@ -574,9 +591,12 @@
       { code: 'ENV-12', domain: 'Water & Site Hygiene', text: 'Site housekeeping prevents standing water, vector breeding & litter' },
     ];
 
-    const CACHE_KEY = 'integrity_env_cache_v1';
+    const CACHE_KEY = 'ecoproof_cache_v1';
     const state = {
       records: [],
+      totalRecords: 0,
+      latestHash: GENESIS_HASH,
+      isLoadingMore: false,
       inspectors: [
         { id: 'INS-01', name: 'Tariq Al Mazrouei', agency: 'EAD' },
         { id: 'INS-02', name: 'Noura Al Dhaheri', agency: 'DMT' },
@@ -593,8 +613,7 @@
       filterInspector: 'ALL',
       filterSignOff: 'ALL',
       searchQuery: '',
-      visibleCount: 8,
-      PAGE_SIZE: 8,
+      PAGE_SIZE: 20,
       lastDispatch: null,
       geofenceUnlocked: false,
       gpsCoords: null,
@@ -746,7 +765,7 @@
       }
       const cd = String(state.cooldownDays || 90);
       setSelectDisplay('dispatchCooldown', cd, `${cd} Days`);
-      const tip = state.records.length ? state.records[state.records.length - 1].hash : GENESIS_HASH;
+      const tip = state.latestHash || (state.records.length ? state.records[0].hash : GENESIS_HASH);
       $('dispatchChainTip').textContent = `Tip: ${tip.slice(0, 6)}...${tip.slice(-4)}`;
     }
 
@@ -763,24 +782,42 @@
       lucide.createIcons();
     }
 
-    async function fetchLedger() {
+    async function fetchLedger({ append = false } = {}) {
+      if (state.isLoadingMore) return;
+      state.isLoadingMore = true;
       setSyncing(true);
       try {
-        const res = await fetch('/api/ledger');
+        const offset = append ? state.records.length : 0;
+        const params = new URLSearchParams({
+          limit: String(state.PAGE_SIZE),
+          offset: String(offset),
+          severity: state.filter,
+          zoneId: state.filterZone,
+          inspectorId: state.filterInspector,
+          signOffStatus: state.filterSignOff,
+        });
+        if (state.searchQuery.trim()) params.set('q', state.searchQuery.trim());
+
+        const res = await fetch(`/api/ledger?${params.toString()}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        state.records = data.records || [];
+        const incoming = data.records || [];
+        state.records = append ? [...state.records, ...incoming] : incoming;
+        state.totalRecords = Number(data.total ?? state.records.length);
+        if (data.latestHash) state.latestHash = data.latestHash;
         if (data.inspectors?.length) state.inspectors = data.inspectors;
         if (data.zones?.length) state.zones = data.zones;
         if (data.cooldownDays) state.cooldownDays = data.cooldownDays;
         hideErrorBanner();
-        saveCache();
+        if (!append) saveCache();
         populateSelects();
         renderLedger();
       } catch (err) {
         showErrorBanner('Cloud Sync Unavailable', 'Showing cached local ledger. Check connection and retry.');
         showToast('Offline Mode', 'warning', 'Showing cached local records.');
+        renderLedger();
       } finally {
+        state.isLoadingMore = false;
         setSyncing(false);
       }
     }
@@ -793,29 +830,11 @@
       return 'PASS';
     }
 
-    function getFilteredRecords() {
-      const q = state.searchQuery.trim().toLowerCase();
-      return [...state.records].reverse().filter((r) => {
-        if (state.filter !== 'ALL' && getRecordSeverity(r) !== state.filter) return false;
-        if (state.filterZone !== 'ALL' && r.zoneId !== state.filterZone) return false;
-        if (state.filterInspector !== 'ALL' && r.inspectorId !== state.filterInspector) return false;
-        if (state.filterSignOff !== 'ALL' && r.signOffStatus !== state.filterSignOff) return false;
-        if (q) {
-          const z = state.zones.find((x) => x.zoneId === r.zoneId);
-          const insp = state.inspectors.find((x) => x.id === r.inspectorId);
-          const remarks = Object.values(r.payload?.items || {}).map((it) => it.remarks || '').join(' ');
-          const haystack = [r.recordId, r.zoneId, z?.name, r.inspectorId, insp?.name, r.signOffStatus, r.hash, remarks].join(' ').toLowerCase();
-          if (!haystack.includes(q)) return false;
-        }
-        return true;
-      });
-    }
-
-    function renderLedger(resetPaging = true) {
-      if (resetPaging) state.visibleCount = state.PAGE_SIZE;
+    function renderLedger() {
       const feed = $('ledgerFeed');
-      const list = getFilteredRecords();
-      if ($('ledgerCountBadge')) $('ledgerCountBadge').textContent = String(list.length);
+      const list = state.records;
+      const total = state.totalRecords || list.length;
+      if ($('ledgerCountBadge')) $('ledgerCountBadge').textContent = String(total);
 
       const hasExtraFilters = state.filterZone !== 'ALL' || state.filterInspector !== 'ALL' || state.filterSignOff !== 'ALL' || state.searchQuery.trim() !== '';
       $('btnResetFilters').classList.toggle('hidden', !hasExtraFilters);
@@ -828,12 +847,12 @@
               <i data-lucide="shield-check" class="w-7 h-7"></i>
             </div>
             <div>
-              <p class="font-poppins text-sm font-bold text-slate-900">Tidak ada catatan yang cocok</p>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Ubah filter pencarian metadata atau buat inspeksi baru.</p>
+              <p class="font-poppins text-sm font-bold text-slate-900">No matching inspection records</p>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Adjust your metadata filters or create a new sealed inspection.</p>
             </div>
             <div class="flex items-center justify-center gap-2.5 pt-1">
-              <button type="button" id="btnEmptyReset" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold active:scale-95 transition">Reset Filter</button>
-              <button type="button" onclick="document.getElementById('fabInspect').click()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold active:scale-95 transition">+ Buat Laporan</button>
+              <button type="button" id="btnEmptyReset" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold active:scale-95 transition">Reset Filters</button>
+              <button type="button" onclick="document.getElementById('fabInspect').click()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold active:scale-95 transition">+ New Inspection</button>
             </div>
           </div>`;
         const rst = $('btnEmptyReset');
@@ -842,10 +861,9 @@
         return;
       }
 
-      const slice = list.slice(0, state.visibleCount);
-      $('ledgerShowingText').textContent = `Showing ${slice.length} of ${list.length} sealed records`;
+      $('ledgerShowingText').textContent = `Showing ${list.length} of ${total} sealed records`;
 
-      feed.innerHTML = slice.map((rec) => {
+      feed.innerHTML = list.map((rec) => {
         const sev = getRecordSeverity(rec);
         const border = sev === 'FAIL_MAJOR' ? 'border-l-rose-500' : sev === 'FAIL_MINOR' ? 'border-l-amber-500' : 'border-l-emerald-500';
         const badge = sev === 'FAIL_MAJOR'
@@ -911,7 +929,7 @@
           ? 'filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-white shadow-sm shrink-0'
           : 'filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 shrink-0 flex items-center gap-1.5';
       });
-      renderLedger();
+      fetchLedger({ append: false });
     }
 
     function openDetail(recordId) {
@@ -1068,23 +1086,25 @@
       onSelect: (o) => setSelectDisplay('formInspector', o.value, o.label, o.sub),
     }));
 
-    // Integrated Ledger Metadata Filters & Search
+    // Integrated Ledger Metadata Filters & Search (Server-Side Paginated)
+    let searchTimer;
     $('ledgerSearch').addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
-      renderLedger();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => fetchLedger({ append: false }), 250);
     });
     $('btnResetFilters').addEventListener('click', resetAllFilters);
     $('btnFilterZone').addEventListener('click', () => openSelectSheet({
       title: 'Filter by Zone',
       options: [{ value: 'ALL', label: 'All Zones', sub: 'Show all Al Dhafra zones' }, ...zoneOptions()],
       currentValue: state.filterZone,
-      onSelect: (o) => { state.filterZone = o.value; $('lblFilterZone').textContent = o.value === 'ALL' ? 'All Zones' : o.value; renderLedger(); },
+      onSelect: (o) => { state.filterZone = o.value; $('lblFilterZone').textContent = o.value === 'ALL' ? 'All Zones' : o.value; fetchLedger({ append: false }); },
     }));
     $('btnFilterInspector').addEventListener('click', () => openSelectSheet({
       title: 'Filter by Inspector',
       options: [{ value: 'ALL', label: 'All Inspectors', sub: 'Show all inspectors' }, ...inspectorOptions()],
       currentValue: state.filterInspector,
-      onSelect: (o) => { state.filterInspector = o.value; $('lblFilterInspector').textContent = o.value === 'ALL' ? 'All Inspectors' : o.value; renderLedger(); },
+      onSelect: (o) => { state.filterInspector = o.value; $('lblFilterInspector').textContent = o.value === 'ALL' ? 'All Inspectors' : o.value; fetchLedger({ append: false }); },
     }));
     $('btnFilterSignOff').addEventListener('click', () => openSelectSheet({
       title: 'Filter by Sign-Off Status',
@@ -1094,16 +1114,14 @@
         { value: 'REFUSED_TO_SIGN', label: 'REFUSED_TO_SIGN', sub: 'Site Rep declined signature' },
       ],
       currentValue: state.filterSignOff,
-      onSelect: (o) => { state.filterSignOff = o.value; $('lblFilterSignOff').textContent = o.value === 'ALL' ? 'All Sign-Off' : o.label; renderLedger(); },
+      onSelect: (o) => { state.filterSignOff = o.value; $('lblFilterSignOff').textContent = o.value === 'ALL' ? 'All Sign-Off' : o.label; fetchLedger({ append: false }); },
     }));
 
-    // Infinite Scroll Observer
+    // Infinite Scroll Observer (fetches next page from D1)
     const sentinelObserver = new IntersectionObserver((entries) => {
       if (!entries[0]?.isIntersecting) return;
-      const total = getFilteredRecords().length;
-      if (state.visibleCount < total) {
-        state.visibleCount += state.PAGE_SIZE;
-        renderLedger(false);
+      if (state.records.length < state.totalRecords && !state.isLoadingMore) {
+        fetchLedger({ append: true });
       }
     }, { rootMargin: '80px' });
     sentinelObserver.observe($('ledgerSentinel'));
@@ -1117,7 +1135,7 @@
             ? 'filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-white shadow-sm shrink-0'
             : 'filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 shrink-0 flex items-center gap-1.5';
         });
-        renderLedger();
+        fetchLedger({ append: false });
       });
     });
 
@@ -1243,8 +1261,8 @@
         else summary.na++;
       }
 
-      const prevHash = state.records.length ? state.records[state.records.length - 1].hash : GENESIS_HASH;
-      const recordId = `ENV-${new Date().getFullYear()}-${String(state.records.length + 1).padStart(4, '0')}`;
+      const prevHash = state.latestHash || GENESIS_HASH;
+      const recordId = `ENV-${new Date().getFullYear()}-${String((state.totalRecords || state.records.length) + 1).padStart(4, '0')}`;
       const sealed = await IntegrityCore.sealRecord({
         prevHash,
         recordId,
@@ -1256,8 +1274,10 @@
         timestamp: new Date().toISOString(),
       });
 
-      // Optimistic UI update
-      state.records.push(sealed);
+      // Optimistic UI update (newest first)
+      state.records.unshift(sealed);
+      state.totalRecords = Math.max(state.totalRecords + 1, state.records.length);
+      state.latestHash = sealed.hash;
       saveCache();
       renderLedger();
       $('inspectModal').classList.add('hidden');
@@ -1276,7 +1296,8 @@
         const res = await fetch('/api/seal', { method: 'POST', body: fd });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Sync failed');
-        state.records[state.records.length - 1] = data.record;
+        state.records[0] = data.record;
+        state.latestHash = data.record.hash;
         saveCache();
         populateSelects();
         renderLedger();
@@ -1289,7 +1310,19 @@
     });
 
     $('btnVerifyChain').addEventListener('click', async () => {
-      const report = await IntegrityCore.verifyChain(state.records);
+      setSyncing(true);
+      let chainToVerify = [...state.records].reverse();
+      try {
+        const res = await fetch('/api/ledger?mode=verify');
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.records)) chainToVerify = data.records;
+        }
+      } catch {} finally {
+        setSyncing(false);
+      }
+
+      const report = await IntegrityCore.verifyChain(chainToVerify);
       const banner = $('chainStatusBanner');
       if (report.valid) {
         banner.className = 'bg-emerald-50 rounded-2xl border border-emerald-200 p-3.5 shadow-xs space-y-1.5';
@@ -1333,16 +1366,90 @@
       const rec = state.selectedRecord;
       if (!rec) return;
       const isMajor = getRecordSeverity(rec) === 'FAIL_MAJOR';
-      $('certTypeBadge').textContent = isMajor ? 'Digital Violation Notice' : 'Digital Compliance Certificate';
-      $('certTypeBadge').className = isMajor
-        ? 'text-xs font-bold px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200'
-        : 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+      const z = state.zones.find((x) => x.zoneId === rec.zoneId);
+      const insp = state.inspectors.find((x) => x.id === rec.inspectorId);
+      const sum = rec.payload?.domainSummary || {};
+      const dateStr = rec.timestamp ? new Date(rec.timestamp).toUTCString() : '-';
+      const docTitle = isMajor ? 'DIGITAL VIOLATION NOTICE' : 'ENVIRONMENTAL COMPLIANCE REPORT';
+
+      $('certTypeBadge').textContent = isMajor ? 'Violation Notice (B&W PDF)' : 'Compliance Report (B&W PDF)';
+
+      const checklistRows = CHECKLIST_ITEMS.map((item) => {
+        const val = rec.payload?.items?.[item.code] || { status: 'N/A', remarks: '' };
+        return `
+          <tr class="border-b border-black">
+            <td class="py-1 pr-1.5 font-mono font-bold align-top">${escapeHTML(item.code)}</td>
+            <td class="py-1 pr-1.5 align-top">
+              <div class="font-semibold">${escapeHTML(item.text)}</div>
+              ${val.remarks ? `<div class="text-[10px] italic mt-0.5">Note: ${escapeHTML(val.remarks)}</div>` : ''}
+            </td>
+            <td class="py-1 text-right font-mono font-bold align-top whitespace-nowrap">${escapeHTML(val.status)}</td>
+          </tr>`;
+      }).join('');
+
       $('certContent').innerHTML = `
-        <p class="font-poppins font-bold text-sm text-slate-900">${escapeHTML(rec.recordId)} — ${escapeHTML(rec.zoneId)}</p>
-        <p class="text-slate-600">Inspector: <strong>${escapeHTML(rec.inspectorId)}</strong> • Sign-Off: <strong>${escapeHTML(rec.signOffStatus)}</strong></p>
-        <p class="font-mono text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-200 break-all">SHA-256: ${escapeHTML(rec.hash)}</p>`;
-      $('certQrBox').innerHTML = '';
-      new QRCode($('certQrBox'), { text: `${location.origin}/?verify=${rec.recordId}&hash=${rec.hash}`, width: 136, height: 136 });
+        <div class="border-2 border-black p-3.5 space-y-3 bg-white text-black">
+          <!-- Formal B&W Header -->
+          <div class="flex items-start justify-between border-b-2 border-black pb-2.5 gap-2">
+            <div>
+              <p class="font-poppins font-extrabold text-base tracking-tight uppercase">EcoProof</p>
+              <p class="font-mono text-[9px] uppercase tracking-widest">Al Dhafra Environmental Integrity</p>
+              <p class="font-bold text-xs mt-1.5">${docTitle}</p>
+            </div>
+            <div class="text-right font-mono text-[10px] space-y-0.5">
+              <div class="font-bold border border-black px-2 py-0.5 inline-block">${escapeHTML(rec.recordId)}</div>
+              <div>${escapeHTML(dateStr)}</div>
+            </div>
+          </div>
+
+          <!-- Metadata Grid -->
+          <div class="grid grid-cols-2 gap-2 border border-black p-2 text-[10px]">
+            <div><span class="font-bold uppercase">Zone:</span> ${escapeHTML(rec.zoneId)} — ${escapeHTML(z?.name || '')}</div>
+            <div><span class="font-bold uppercase">Sector:</span> ${escapeHTML(z?.sector || 'Al Dhafra')}</div>
+            <div><span class="font-bold uppercase">Inspector:</span> ${escapeHTML(rec.inspectorId)} — ${escapeHTML(insp?.name || '')}</div>
+            <div><span class="font-bold uppercase">Agency:</span> ${escapeHTML(insp?.agency || 'Regulatory Pool')}</div>
+            <div><span class="font-bold uppercase">GPS Lock:</span> <span class="font-mono">${escapeHTML(rec.payload?.gpsCoords || 'Verified')}</span></div>
+            <div><span class="font-bold uppercase">Sign-Off:</span> <span class="font-mono font-bold">${escapeHTML(rec.signOffStatus)}</span></div>
+          </div>
+
+          <!-- Summary Bar -->
+          <div class="flex items-center justify-between border border-black px-2.5 py-1.5 font-mono text-[10px] font-bold">
+            <span>PASS: ${sum.pass ?? 0}</span>
+            <span>MINOR: ${sum.failMinor ?? 0}</span>
+            <span>MAJOR: ${sum.failMajor ?? 0}</span>
+            <span>N/A: ${sum.na ?? 0}</span>
+          </div>
+
+          <!-- 12-Item Checklist Table -->
+          <table class="w-full border-collapse text-[10px]">
+            <thead>
+              <tr class="border-b-2 border-black text-left uppercase font-mono">
+                <th class="py-1 pr-1.5">Code</th>
+                <th class="py-1 pr-1.5">Inspection Criterion</th>
+                <th class="py-1 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody>${checklistRows}</tbody>
+          </table>
+
+          <!-- Cryptographic Proof & QR Barcode -->
+          <div class="border-t-2 border-black pt-2.5 flex items-center justify-between gap-3">
+            <div class="flex-1 min-w-0 font-mono text-[9px] space-y-1 break-all">
+              <div><strong>SHA-256:</strong> ${escapeHTML(rec.hash)}</div>
+              <div><strong>PREV:</strong> ${escapeHTML(rec.prevHash)}</div>
+              <div><strong>H_IMG:</strong> ${escapeHTML(rec.evidenceHash)}</div>
+            </div>
+            <div id="certQrBox" class="p-1 border border-black bg-white shrink-0"></div>
+          </div>
+        </div>`;
+
+      new QRCode($('certQrBox'), {
+        text: `${location.origin}/?verify=${rec.recordId}&hash=${rec.hash}`,
+        width: 84,
+        height: 84,
+        colorDark: '#000000',
+        colorLight: '#ffffff',
+      });
       $('certSheet').classList.remove('hidden');
       $('certSheet').classList.add('flex');
       lucide.createIcons();
