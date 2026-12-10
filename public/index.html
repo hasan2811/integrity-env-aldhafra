@@ -680,6 +680,7 @@
       geofenceUnlocked: false,
       gpsCoords: null,
       photoBlob: null,
+      photoObjectUrl: null,
       evidenceHash: 'NONE',
       evidenceTimestamp: null,
       signOffStatus: 'DUAL_SIGNED',
@@ -743,6 +744,24 @@
     function setSyncing(on) {
       $('bgSyncIndicator').classList.toggle('hidden', !on);
       $('bgSyncIndicator').classList.toggle('flex', on);
+    }
+
+    async function withBusyButton(btn, busyText, fn) {
+      if (!btn || btn.disabled) return;
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.classList.add('opacity-60', 'pointer-events-none');
+      if (busyText) {
+        btn.innerHTML = `<span class="inline-block w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin"></span> <span>${escapeHTML(busyText)}</span>`;
+      }
+      try {
+        return await fn();
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60', 'pointer-events-none');
+        btn.innerHTML = origHtml;
+        lucide.createIcons();
+      }
     }
 
     function saveCache() {
@@ -851,6 +870,13 @@
       if (state.isLoadingMore) return;
       state.isLoadingMore = true;
       setSyncing(true);
+      if (!append && !state.records.length) {
+        $('ledgerFeed').innerHTML = Array.from({ length: 3 }).map(() => `
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 space-y-2.5 animate-pulse">
+            <div class="flex justify-between"><div class="h-3 w-24 bg-slate-200 rounded"></div><div class="h-4 w-16 bg-slate-200 rounded-full"></div></div>
+            <div class="flex gap-3"><div class="w-14 h-14 bg-slate-200 rounded-xl shrink-0"></div><div class="flex-1 space-y-2"><div class="h-3 w-3/4 bg-slate-200 rounded"></div><div class="h-3 w-1/2 bg-slate-200 rounded"></div></div></div>
+          </div>`).join('');
+      }
       try {
         const offset = append ? state.records.length : 0;
         const params = new URLSearchParams({
@@ -1246,10 +1272,39 @@
       });
     });
 
-    $('btnRunDispatch').addEventListener('click', async () => {
+    function resetInspectForm() {
+      state.geofenceUnlocked = false;
+      state.gpsCoords = null;
+      if (state.photoObjectUrl) {
+        URL.revokeObjectURL(state.photoObjectUrl);
+        state.photoObjectUrl = null;
+      }
+      state.photoBlob = null;
+      state.evidenceHash = 'NONE';
+      state.evidenceTimestamp = null;
+      state.signOffStatus = 'DUAL_SIGNED';
+      state.checklist = {};
+      $('geoBadge').textContent = 'Locked';
+      $('geoBadge').className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
+      $('geoCoordsText').textContent = 'GPS: Not acquired';
+      $('checklistWrapper').classList.add('opacity-50', 'pointer-events-none');
+      $('evidenceInput').value = '';
+      $('evidencePreview').src = '';
+      $('evidencePreview').classList.add('hidden');
+      $('dropzonePlaceholder').classList.remove('hidden');
+      $('evidenceHashText').textContent = 'H_img: NONE';
+      $('siteRepLabel').textContent = 'Site Rep Signature';
+      clearSig('sigInspector');
+      clearSig('sigRep');
+    }
+
+    $('btnRunDispatch').addEventListener('click', () => withBusyButton($('btnRunDispatch'), 'Dispatching...', async () => {
       const date = $('dispatchDate').value;
       const zoneId = $('dispatchZone').value;
       const cooldownDays = Number($('dispatchCooldown').value);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !zoneId) {
+        return showToast('Invalid Input', 'error', 'Please select both a valid zone and UTC date.');
+      }
       setSyncing(true);
       try {
         const res = await fetch('/api/dispatch', {
@@ -1261,11 +1316,11 @@
         if (!res.ok) throw new Error(data.error || 'Dispatch failed');
         state.lastDispatch = data.dispatch;
       } catch {
-        const lastHash = state.records.length ? state.records[state.records.length - 1].hash : GENESIS_HASH;
+        const lastHash = state.latestHash || GENESIS_HASH;
         state.lastDispatch = await IntegrityCore.assignInspector({
           date, lastHash, zoneId, inspectors: state.inspectors, history: state.records, cooldownDays,
         });
-        showToast('Network unstable: Computed dispatch locally.', 'error');
+        showToast('Offline Dispatch', 'warning', 'Network unstable: Computed dispatch locally.');
       } finally {
         setSyncing(false);
       }
@@ -1276,8 +1331,8 @@
       $('resSeed').textContent = d.seed;
       $('resPoolInfo').textContent = `${d.eligibleCount} eligible (${d.excludedInspectors.length} in cooldown${d.fallbackUsed ? ', fallback active' : ''})`;
       $('dispatchResultCard').classList.remove('hidden');
-      showToast(`Assigned ${d.assignedInspectorId} to ${zoneId}`);
-    });
+      showToast('Inspector Assigned', 'success', `${d.assignedInspectorId} assigned to ${zoneId}`);
+    }));
 
     $('btnToggleBlind').addEventListener('click', () => {
       const z = state.zones.find((x) => x.zoneId === $('dispatchZone').value);
@@ -1334,8 +1389,17 @@
     $('evidenceInput').addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      if (file.size > 10 * 1024 * 1024) return showToast('Max file size is 10MB', 'error');
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        e.target.value = '';
+        return showToast('Unsupported Format', 'error', 'Allowed image formats: JPEG, PNG, or WebP.');
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        e.target.value = '';
+        return showToast('File Too Large', 'error', 'Max file size is 10MB.');
+      }
+      if (state.photoObjectUrl) URL.revokeObjectURL(state.photoObjectUrl);
       const url = URL.createObjectURL(file);
+      state.photoObjectUrl = url;
       $('evidencePreview').src = url;
       $('evidencePreview').classList.remove('hidden');
       $('dropzonePlaceholder').classList.add('hidden');
@@ -1346,21 +1410,21 @@
       const hashed = await IntegrityCore.hashEvidence({ media: file, gpsCoords: coords, timestamp: state.evidenceTimestamp });
       state.evidenceHash = hashed.evidenceHash;
       $('evidenceHashText').textContent = `H_img: ${state.evidenceHash}`;
-      showToast('Photo hashed (H_img)!');
+      showToast('Photo Hashed', 'success', `H_img locked (${state.evidenceHash.slice(0, 12)}...)`);
     });
 
     $('btnRefuseSign').addEventListener('click', () => {
       state.signOffStatus = state.signOffStatus === 'REFUSED_TO_SIGN' ? 'DUAL_SIGNED' : 'REFUSED_TO_SIGN';
-      $('siteRepLabel').textContent = state.signOffStatus === 'REFUSED_TO_SIGN' ? 'REFUSED TO SIGN' : 'Site Rep';
+      $('siteRepLabel').textContent = state.signOffStatus === 'REFUSED_TO_SIGN' ? 'REFUSED TO SIGN' : 'Site Rep Signature';
       showToast(`Sign-off status: ${state.signOffStatus}`);
     });
 
-    $('btnSealRecord').addEventListener('click', async () => {
-      if (!state.geofenceUnlocked) return showToast('Unlock Geofenced Check-In first!', 'error');
+    $('btnSealRecord').addEventListener('click', () => withBusyButton($('btnSealRecord'), 'Sealing & Syncing...', async () => {
+      if (!state.geofenceUnlocked) return showToast('Geofence Locked', 'error', 'Unlock Geofenced Check-In first!');
       const summary = { pass: 0, failMinor: 0, failMajor: 0, na: 0 };
       for (const [code, item] of Object.entries(state.checklist)) {
         if ((item.status !== 'PASS') && !item.remarks.trim()) {
-          return showToast(`Remarks cannot be empty for ${code}!`, 'error');
+          return showToast('Remarks Required', 'error', `Remarks cannot be empty for ${code}.`);
         }
         if (item.status === 'PASS') summary.pass++;
         else if (item.status === 'FAIL_MINOR') summary.failMinor++;
@@ -1389,7 +1453,7 @@
       renderLedger();
       $('inspectModal').classList.add('hidden');
       switchView('ledger');
-      showToast(`Record ${recordId} sealed! Syncing to cloud...`);
+      showToast(`Record ${recordId} sealed!`, 'success', 'Syncing to Cloudflare D1/R2...');
 
       setSyncing(true);
       try {
@@ -1408,13 +1472,14 @@
         saveCache();
         populateSelects();
         renderLedger();
-        showToast(`Synced to D1/R2! ID: ${recordId}`);
+        resetInspectForm();
+        showToast('Synced to Cloud', 'success', `Record ${recordId} anchored in D1/R2.`);
       } catch (err) {
-        showToast(`Network unstable: ${err.message}`, 'error');
+        showToast('Sync Warning', 'warning', `${err.message}. Record kept locally.`);
       } finally {
         setSyncing(false);
       }
-    });
+    }));
 
     $('btnVerifyChain').addEventListener('click', async () => {
       $('filterSheet').classList.add('hidden');
@@ -1463,12 +1528,29 @@
         setSyncing(false);
       }
     }
-    $('btnDemoTamper').addEventListener('click', () => runDemoTamper('tamper'));
-    $('btnDemoRestore').addEventListener('click', () => runDemoTamper('restore'));
+    $('btnDemoTamper').addEventListener('click', () => withBusyButton($('btnDemoTamper'), null, () => runDemoTamper('tamper')));
+    $('btnDemoRestore').addEventListener('click', () => withBusyButton($('btnDemoRestore'), null, () => runDemoTamper('restore')));
 
     $('btnCloseDetail').addEventListener('click', () => $('detailModal').classList.add('hidden'));
     $('btnClosePhoto').addEventListener('click', () => $('photoPreviewModal').classList.add('hidden'));
     $('btnCloseCert').addEventListener('click', () => $('certSheet').classList.add('hidden'));
+
+    // Backdrop-click & Escape key overlay recovery
+    ['filterSheet', 'selectSheet', 'certSheet', 'photoPreviewModal'].forEach((id) => {
+      $(id).addEventListener('click', (e) => {
+        if (e.target === $(id)) $(id).classList.add('hidden');
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      for (const id of ['selectSheet', 'filterSheet', 'certSheet', 'photoPreviewModal', 'inspectModal', 'detailModal']) {
+        if (!$(id).classList.contains('hidden')) {
+          $(id).classList.add('hidden');
+          break;
+        }
+      }
+      closeProfile();
+    });
 
     $('btnOpenCert').addEventListener('click', () => {
       const rec = state.selectedRecord;
