@@ -97,9 +97,6 @@
           <button id="menuVerify" type="button" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-50 flex items-center gap-2.5 text-slate-700 font-medium">
             <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i><span>Verify Chain</span>
           </button>
-          <a href="https://wa.me/971502861769" target="_blank" rel="noopener noreferrer" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-50 flex items-center gap-2.5 text-slate-700 font-medium">
-            <i class="fa-brands fa-whatsapp text-sm text-emerald-600 w-4 text-center"></i><span>Support (+971 50 286 1769)</span>
-          </a>
           <button id="menuSettings" type="button" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-50 flex items-center gap-2.5 text-slate-700 font-medium">
             <i data-lucide="settings" class="w-4 h-4 text-slate-500"></i><span>Settings</span>
           </button>
@@ -217,20 +214,10 @@
 
       <!-- VIEW 2: LEDGER & VERIFIER -->
       <section id="view-ledger" class="hidden space-y-2.5">
-        <!-- Section Title + Circular Action Buttons -->
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <h2 class="font-poppins font-bold text-base text-slate-900">Inspection Ledger</h2>
-            <span id="ledgerCountBadge" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">0</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button id="btnRefresh" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-600 flex items-center justify-center shadow-xs active:scale-95 transition" title="Refresh Ledger">
-              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-            </button>
-            <button id="btnVerifyChain" class="w-9 h-9 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-sm active:scale-95 transition" title="Verify Chain Integrity">
-              <i data-lucide="shield-check" class="w-4 h-4"></i>
-            </button>
-          </div>
+        <!-- Clean Section Title -->
+        <div class="flex items-center gap-2">
+          <h2 class="font-poppins font-bold text-base text-slate-900">Inspection Ledger</h2>
+          <span id="ledgerCountBadge" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">0</span>
         </div>
 
         <!-- Compact Search Bar + 3-Dot Metadata Filter Menu -->
@@ -577,9 +564,17 @@
     <div id="filterSheet" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs z-[92] hidden items-center justify-center p-4">
       <div class="bg-white rounded-3xl p-5 w-full max-w-[380px] shadow-2xl space-y-3.5">
         <div class="flex items-center justify-between">
-          <h3 class="font-poppins font-bold text-sm text-slate-900">Filter Ledger Metadata</h3>
+          <h3 class="font-poppins font-bold text-sm text-slate-900">Ledger Actions & Filters</h3>
           <button id="btnCloseFilterSheet" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
             <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnRefresh" type="button" class="min-h-[42px] px-3 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>Refresh</span>
+          </button>
+          <button id="btnVerifyChain" type="button" class="min-h-[42px] px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span>Verify Chain</span>
           </button>
         </div>
         <div class="space-y-2.5">
@@ -1155,7 +1150,10 @@
       localStorage.removeItem(CACHE_KEY);
       showToast('Signed Out', 'warning', 'Local cache cleared for security.');
     });
-    $('btnRefresh').addEventListener('click', fetchLedger);
+    $('btnRefresh').addEventListener('click', () => {
+      $('filterSheet').classList.add('hidden');
+      fetchLedger();
+    });
     $('btnRetrySync').addEventListener('click', fetchLedger);
     $('btnCloseSelectSheet').addEventListener('click', () => $('selectSheet').classList.add('hidden'));
 
@@ -1419,6 +1417,7 @@
     });
 
     $('btnVerifyChain').addEventListener('click', async () => {
+      $('filterSheet').classList.add('hidden');
       setSyncing(true);
       let chainToVerify = [...state.records].reverse();
       try {
