@@ -16,7 +16,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #e2e8f0; color: #0f172a; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #e2e8f0; color: #0f172a; -webkit-font-smoothing: antialiased; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    main, #detailBody { overscroll-behavior-y: contain; scroll-behavior: smooth; }
     .font-poppins { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.015em; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
     input, select, textarea { font-size: 16px !important; }
@@ -65,28 +66,28 @@
     </div>
 
     <!-- Sticky Header (z-30) — EcoProof Brand -->
-    <header class="sticky top-0 z-30 bg-white border-b border-slate-200/70 px-4 py-3 flex items-center justify-between no-print">
-      <div class="flex items-center gap-3">
-        <img src="/favicon.png" alt="EcoProof Logo" class="w-10 h-10 rounded-xl shadow-xs object-cover shrink-0" />
+    <header class="sticky top-0 z-30 bg-white border-b border-slate-200/70 px-4 py-2.5 flex items-center justify-between no-print">
+      <div class="flex items-center gap-2.5">
+        <img src="/favicon.png" alt="EcoProof Logo" class="w-9 h-9 rounded-xl shadow-xs object-cover shrink-0" />
         <div class="leading-none">
-          <h1 class="font-poppins font-extrabold text-[19px] tracking-tight text-slate-900">
+          <h1 class="font-poppins font-extrabold text-[18px] tracking-tight text-slate-900">
             Eco<span class="text-emerald-600">Proof</span>
           </h1>
-          <p class="font-mono text-[9.5px] font-medium tracking-[0.14em] text-slate-500 uppercase mt-1">SHA-256 ENV INTEGRITY</p>
+          <p class="font-mono text-[9px] font-medium tracking-[0.14em] text-slate-500 uppercase mt-0.5">SHA-256 ENV INTEGRITY</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
         <div id="bgSyncIndicator" class="hidden items-center gap-1 bg-amber-50 border border-amber-200 text-amber-700 px-2.5 py-1 rounded-full text-[10px] font-bold animate-pulse">
           <i data-lucide="cloud-upload" class="w-3 h-3"></i> Syncing...
         </div>
-        <button id="btnNavGuide" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center active:scale-95 transition" title="Integrity-by-Design & User Guide">
-          <i data-lucide="book-open" class="w-4 h-4"></i>
-        </button>
+        <a href="https://wa.me/971502861769" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 flex items-center justify-center active:scale-95 transition" title="WhatsApp Support (+971 50 286 1769)">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+        </a>
       </div>
     </header>
 
     <!-- Main Scrollable Base Layer (z-20) -->
-    <main class="flex-1 overflow-y-auto px-4 pt-3 pb-24 space-y-4 z-20 no-scrollbar">
+    <main class="flex-1 overflow-y-auto px-3.5 pt-2.5 pb-6 space-y-3 z-20 no-scrollbar">
 
       <!-- VIEW 1: DISPATCH -->
       <section id="view-dispatch" class="space-y-4 pt-1">
@@ -190,18 +191,18 @@
       </section>
 
       <!-- VIEW 2: LEDGER & VERIFIER -->
-      <section id="view-ledger" class="hidden space-y-3">
-        <!-- Section Title + Circular Action Buttons (Reference Style) -->
-        <div class="flex items-center justify-between pt-1">
+      <section id="view-ledger" class="hidden space-y-2.5">
+        <!-- Section Title + Circular Action Buttons -->
+        <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <h2 class="font-poppins font-bold text-lg text-slate-900">Inspection Ledger</h2>
-            <span id="ledgerCountBadge" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">0</span>
+            <h2 class="font-poppins font-bold text-base text-slate-900">Inspection Ledger</h2>
+            <span id="ledgerCountBadge" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">0</span>
           </div>
-          <div class="flex items-center gap-2">
-            <button id="btnRefresh" class="w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-600 flex items-center justify-center shadow-xs active:scale-95 transition" title="Refresh Ledger">
+          <div class="flex items-center gap-1.5">
+            <button id="btnRefresh" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-600 flex items-center justify-center shadow-xs active:scale-95 transition" title="Refresh Ledger">
               <i data-lucide="refresh-cw" class="w-4 h-4"></i>
             </button>
-            <button id="btnVerifyChain" class="w-10 h-10 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-sm active:scale-95 transition" title="Verify Chain Integrity">
+            <button id="btnVerifyChain" class="w-9 h-9 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-sm active:scale-95 transition" title="Verify Chain Integrity">
               <i data-lucide="shield-check" class="w-4 h-4"></i>
             </button>
           </div>
@@ -210,51 +211,50 @@
         <!-- Compact Search Bar + 3-Dot Metadata Filter Menu -->
         <div class="flex items-center gap-2">
           <div class="relative flex-1">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="ledgerSearch" type="search" placeholder="Search ID, zone, inspector, hash..." class="w-full min-h-[46px] pl-9 pr-3.5 rounded-2xl border border-slate-200 bg-white text-xs font-medium text-slate-900 shadow-xs focus:outline-none focus:border-emerald-500" />
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="ledgerSearch" type="search" placeholder="Search ID, zone, inspector, hash..." class="w-full min-h-[42px] pl-9 pr-3 rounded-2xl border border-slate-200 bg-white text-xs font-medium text-slate-900 shadow-xs focus:outline-none focus:border-emerald-500" />
           </div>
-          <button id="btnOpenFilters" type="button" class="relative w-11 h-[46px] rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center shadow-xs shrink-0 active:scale-95 transition" title="Metadata Filters">
+          <button id="btnOpenFilters" type="button" class="relative w-10 h-[42px] rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center shadow-xs shrink-0 active:scale-95 transition" title="Metadata Filters">
             <i data-lucide="more-vertical" class="w-4 h-4"></i>
-            <span id="filterActiveDot" class="hidden absolute top-2 right-2 w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span id="filterActiveDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-600"></span>
           </button>
         </div>
 
-        <!-- Status Filter Pills -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" id="ledgerFilterPills">
-          <button data-filter="ALL" class="filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-white shadow-sm shrink-0">All Records</button>
-          <button data-filter="PASS" class="filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 shrink-0 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Compliant</button>
-          <button data-filter="FAIL_MINOR" class="filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 shrink-0 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Minor</button>
-          <button data-filter="FAIL_MAJOR" class="filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 shrink-0 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Major</button>
+        <!-- Status Filter Pills (4-Col Fit — No Right-Edge Clipping) -->
+        <div class="grid grid-cols-4 gap-1.5" id="ledgerFilterPills">
+          <button data-filter="ALL" class="filter-pill py-1.5 px-1.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-slate-900 text-white shadow-xs text-center truncate">All</button>
+          <button data-filter="PASS" class="filter-pill py-1.5 px-1.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 flex items-center justify-center gap-1 truncate"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>Compliant</button>
+          <button data-filter="FAIL_MINOR" class="filter-pill py-1.5 px-1.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 flex items-center justify-center gap-1 truncate"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>Minor</button>
+          <button data-filter="FAIL_MAJOR" class="filter-pill py-1.5 px-1.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 flex items-center justify-center gap-1 truncate"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>Major</button>
         </div>
 
         <!-- Enterprise Inline Error Banner -->
-        <div id="ledgerErrorBanner" role="alert" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-3.5 flex items-start gap-3">
-          <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
-            <i data-lucide="wifi-off" class="w-4 h-4"></i>
+        <div id="ledgerErrorBanner" role="alert" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-3 flex items-start gap-2.5">
+          <div class="w-7 h-7 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+            <i data-lucide="wifi-off" class="w-3.5 h-3.5"></i>
           </div>
           <div class="flex-1 min-w-0">
             <p id="ledgerErrorTitle" class="text-xs font-bold text-rose-900">Sync Interrupted</p>
-            <p id="ledgerErrorMsg" class="text-[11px] text-rose-700 mt-0.5 leading-relaxed">Showing cached offline ledger.</p>
+            <p id="ledgerErrorMsg" class="text-[11px] text-rose-700 mt-0.5 leading-snug">Showing cached offline ledger.</p>
           </div>
           <button id="btnRetrySync" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-600 text-white text-[11px] font-semibold shrink-0 active:scale-95">Retry</button>
         </div>
 
-        <!-- Global Chain Integrity Banner -->
-        <div id="chainStatusBanner" class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-xs space-y-1">
-          <p class="font-poppins font-bold text-xs text-slate-900" id="chainStatusTitle">Ready to Verify</p>
-          <p id="chainStatusDesc" class="text-[11px] text-slate-500">Tap the emerald shield button above to recompute all SHA-256 links.</p>
-        </div>
-
-        <!-- Judge Demo Controls -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-xs space-y-2">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Judge Live Demo Controls</p>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="btnDemoTamper" class="px-3 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-semibold active:scale-95 transition">
-              <i class="fa-solid fa-bug mr-1"></i> Simulate DB Edit
-            </button>
-            <button id="btnDemoRestore" class="px-3 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold active:scale-95 transition">
-              <i class="fa-solid fa-rotate-left mr-1"></i> Restore Authentic
-            </button>
+        <!-- Compact Chain Status + Judge Demo Strip -->
+        <div id="chainStatusBanner" class="bg-white rounded-2xl border border-slate-200/80 p-2.5 shadow-xs space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-poppins font-bold text-xs text-slate-900 truncate" id="chainStatusTitle">Ready to Verify</p>
+              <p id="chainStatusDesc" class="text-[10.5px] text-slate-500 truncate">Tap the emerald shield to verify SHA-256 links.</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btnDemoTamper" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-[10px] font-bold active:scale-95 transition" title="Judge Demo: Simulate DB Edit">
+                <i class="fa-solid fa-bug mr-1"></i>Tamper
+              </button>
+              <button id="btnDemoRestore" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-[10px] font-bold active:scale-95 transition" title="Judge Demo: Restore Authentic Record">
+                <i class="fa-solid fa-rotate-left mr-1"></i>Restore
+              </button>
+            </div>
           </div>
         </div>
 
@@ -382,33 +382,43 @@
       </section>
     </main>
 
-    <!-- Bottom Navigation with Centered Floating + FAB (Reference Style) -->
-    <nav class="sticky bottom-0 z-40 bg-white border-t border-slate-200/80 grid grid-cols-3 items-center py-2 px-4 no-print">
-      <button data-nav="dispatch" class="nav-btn flex flex-col items-center gap-1 py-1 text-emerald-600 font-bold text-[10px] uppercase tracking-wide">
-        <i data-lucide="compass" class="w-5 h-5"></i><span>Dispatch</span>
+    <!-- Persistent Native-Style Android Bottom Navigation (Always Visible z-70) -->
+    <nav id="bottomNav" class="shrink-0 z-[70] bg-white/95 backdrop-blur border-t border-slate-200/80 grid grid-cols-5 items-center py-1.5 px-2 no-print" style="padding-bottom: max(0.375rem, env(safe-area-inset-bottom));">
+      <button data-nav="dispatch" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-emerald-600 font-bold text-[10px] active:scale-95 transition">
+        <span class="nav-pill px-3 py-1 rounded-full bg-emerald-50"><i data-lucide="compass" class="w-4 h-4"></i></span>
+        <span>Dispatch</span>
+      </button>
+      <button data-nav="ledger" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-500 font-semibold text-[10px] active:scale-95 transition">
+        <span class="nav-pill px-3 py-1 rounded-full"><i data-lucide="blocks" class="w-4 h-4"></i></span>
+        <span>Ledger</span>
       </button>
       <div class="flex justify-center">
-        <button id="fabInspect" class="w-14 h-14 -mt-7 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg border-4 border-slate-50 flex items-center justify-center active:scale-95 transition" title="New Environmental Inspection">
+        <button id="fabInspect" class="w-13 h-13 -mt-6 p-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg border-4 border-slate-50 flex items-center justify-center active:scale-95 transition" title="New Environmental Inspection">
           <i data-lucide="plus" class="w-6 h-6"></i>
         </button>
       </div>
-      <button data-nav="ledger" class="nav-btn flex flex-col items-center gap-1 py-1 text-slate-500 font-bold text-[10px] uppercase tracking-wide">
-        <i data-lucide="blocks" class="w-5 h-5"></i><span>Ledger</span>
+      <button id="btnQuickVerify" type="button" class="flex flex-col items-center gap-0.5 py-1 text-slate-500 font-semibold text-[10px] active:scale-95 transition">
+        <span class="px-3 py-1 rounded-full"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
+        <span>Verify</span>
+      </button>
+      <button data-nav="guide" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-500 font-semibold text-[10px] active:scale-95 transition">
+        <span class="nav-pill px-3 py-1 rounded-full"><i data-lucide="book-open" class="w-4 h-4"></i></span>
+        <span>Guide</span>
       </button>
     </nav>
 
-    <!-- DETAIL LAYER (z-60) -->
+    <!-- DETAIL LAYER (z-60, keeps bottomNav visible above it) -->
     <div id="detailModal" class="absolute inset-0 bg-slate-50 z-[60] hidden flex-col slide-in-right">
-      <div class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+      <div class="bg-white border-b border-slate-200 px-4 py-2.5 flex items-center justify-between">
         <button id="btnCloseDetail" class="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 active:scale-95">
           <i data-lucide="arrow-left" class="w-5 h-5"></i>
         </button>
         <span class="font-mono font-bold text-sm text-slate-900" id="detailRecordId">#ENV-000</span>
         <button id="btnOpenCert" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold active:scale-95">
-          <i class="fa-solid fa-qrcode mr-1"></i> Notice / Cert
+          <i class="fa-solid fa-qrcode mr-1"></i> PDF Report
         </button>
       </div>
-      <div id="detailBody" class="flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar"></div>
+      <div id="detailBody" class="flex-1 overflow-y-auto p-4 pb-24 space-y-3 no-scrollbar"></div>
     </div>
 
     <!-- PHOTO PREVIEW MODAL (z-75) -->
@@ -810,14 +820,17 @@
     }
 
     function switchView(name) {
+      $('detailModal').classList.add('hidden');
       ['dispatch', 'ledger', 'guide'].forEach((v) => {
         $(`view-${v}`).classList.toggle('hidden', v !== name);
       });
       document.querySelectorAll('.nav-btn').forEach((btn) => {
         const active = btn.dataset.nav === name;
         btn.classList.toggle('text-emerald-600', active);
-        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('font-bold', active);
         btn.classList.toggle('text-slate-500', !active);
+        const pill = btn.querySelector('.nav-pill');
+        if (pill) pill.classList.toggle('bg-emerald-50', active);
       });
       lucide.createIcons();
     }
@@ -966,8 +979,8 @@
       document.querySelectorAll('.filter-pill').forEach((x) => {
         const active = x.dataset.filter === 'ALL';
         x.className = active
-          ? 'filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-white shadow-sm shrink-0'
-          : 'filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 shrink-0 flex items-center gap-1.5';
+          ? 'filter-pill py-1.5 px-1.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-slate-900 text-white shadow-xs text-center truncate'
+          : 'filter-pill py-1.5 px-1.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 flex items-center justify-center gap-1 truncate';
       });
       fetchLedger({ append: false });
     }
@@ -1095,7 +1108,10 @@
 
     // Event Bindings
     document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.nav)));
-    $('btnNavGuide').addEventListener('click', () => switchView('guide'));
+    $('btnQuickVerify').addEventListener('click', () => {
+      switchView('ledger');
+      $('btnVerifyChain').click();
+    });
     $('btnRefresh').addEventListener('click', fetchLedger);
     $('btnRetrySync').addEventListener('click', fetchLedger);
     $('btnCloseSelectSheet').addEventListener('click', () => $('selectSheet').classList.add('hidden'));
@@ -1182,8 +1198,8 @@
         document.querySelectorAll('.filter-pill').forEach((x) => {
           const active = x === p;
           x.className = active
-            ? 'filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-white shadow-sm shrink-0'
-            : 'filter-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 shrink-0 flex items-center gap-1.5';
+            ? 'filter-pill py-1.5 px-1.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-slate-900 text-white shadow-xs text-center truncate'
+            : 'filter-pill py-1.5 px-1.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-white text-slate-600 border border-slate-200 flex items-center justify-center gap-1 truncate';
         });
         fetchLedger({ append: false });
       });
