@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>IntegrityEnv — Al Dhafra Environmental Compliance</title>
+  <title>EcoProof — SHA-256 Environmental Integrity</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/favicon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -11,13 +11,13 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #e2e8f0; color: #0f172a; }
-    .font-poppins { font-family: 'Poppins', sans-serif; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #e2e8f0; color: #0f172a; -webkit-font-smoothing: antialiased; }
+    .font-poppins { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.015em; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
     input, select, textarea { font-size: 16px !important; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -58,20 +58,22 @@
       <p class="font-bold text-slate-800 font-poppins text-sm" id="loaderText">Processing...</p>
     </div>
 
-    <!-- Sticky Header (z-30) -->
+    <!-- Sticky Header (z-30) — EcoProof Brand -->
     <header class="sticky top-0 z-30 bg-white border-b border-slate-200/70 px-4 py-3 flex items-center justify-between no-print">
-      <div class="flex items-center gap-2.5">
-        <img src="/favicon.png" alt="IntegrityEnv Logo" class="w-9 h-9 rounded-xl shadow-xs object-cover" />
-        <div>
-          <h1 class="font-poppins font-bold text-[15px] text-slate-900 leading-tight">IntegrityEnv</h1>
-          <p class="text-[11px] text-emerald-600 font-semibold">Environmental Compliance • Al Dhafra</p>
+      <div class="flex items-center gap-3">
+        <img src="/favicon.png" alt="EcoProof Logo" class="w-10 h-10 rounded-xl shadow-xs object-cover shrink-0" />
+        <div class="leading-none">
+          <h1 class="font-poppins font-extrabold text-[19px] tracking-tight text-slate-900">
+            Eco<span class="text-emerald-600">Proof</span>
+          </h1>
+          <p class="font-mono text-[9.5px] font-medium tracking-[0.14em] text-slate-500 uppercase mt-1">SHA-256 ENV INTEGRITY</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <div id="bgSyncIndicator" class="hidden items-center gap-1 bg-amber-50 border border-amber-200 text-amber-700 px-2 py-1 rounded-full text-[10px] font-bold animate-pulse">
+        <div id="bgSyncIndicator" class="hidden items-center gap-1 bg-amber-50 border border-amber-200 text-amber-700 px-2.5 py-1 rounded-full text-[10px] font-bold animate-pulse">
           <i data-lucide="cloud-upload" class="w-3 h-3"></i> Syncing...
         </div>
-        <button id="btnNavGuide" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center active:scale-95 transition" title="Governance Guide">
+        <button id="btnNavGuide" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center active:scale-95 transition" title="Integrity-by-Design & User Guide">
           <i data-lucide="book-open" class="w-4 h-4"></i>
         </button>
       </div>
@@ -81,29 +83,38 @@
     <main class="flex-1 overflow-y-auto px-4 pt-3 pb-24 space-y-4 z-20 no-scrollbar">
 
       <!-- VIEW 1: DISPATCH -->
-      <section id="view-dispatch" class="space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Verifiable Random Dispatch</span>
-            <span class="font-mono text-[11px] text-slate-500" id="dispatchChainTip">Tip: 0000...0000</span>
+      <section id="view-dispatch" class="space-y-4 pt-1">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-poppins font-bold text-lg text-slate-900">Verifiable Dispatch</h2>
+            <p class="text-xs text-slate-500">Objective inspector rotation for Al Dhafra zones</p>
           </div>
-          <p class="text-xs text-slate-500 leading-relaxed">
-            Deterministic inspector rotation powered by <span class="font-mono text-slate-700">SHA-256(Date || Hₙ₋₁ || Zone)</span> to ensure objectivity across Al Dhafra zones.
-          </p>
+          <span class="font-mono text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full" id="dispatchChainTip">Tip: 0000...0000</span>
+        </div>
 
-          <div class="space-y-2.5">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Target Inspection Zone</label>
-              <select id="dispatchZone" class="w-full min-h-[52px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 font-medium"></select>
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-xs space-y-4">
+          <div class="flex items-start gap-2.5 bg-slate-50 border border-slate-200/70 rounded-2xl p-3">
+            <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="cpu" class="w-4 h-4"></i>
             </div>
-            <div class="grid grid-cols-2 gap-2.5">
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Penugasan dihitung deterministik via <span class="font-mono text-[11px] font-semibold text-slate-800">SHA-256(Date || Hₙ₋₁ || Zone)</span> dengan aturan jeda rotasi (<em>cooldown</em>) untuk mencegah konflik kepentingan.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label for="dispatchZone" class="block text-xs font-semibold text-slate-700 mb-1.5">Target Inspection Zone</label>
+              <select id="dispatchZone" class="w-full min-h-[50px] px-3.5 rounded-2xl border border-slate-200 bg-slate-50 text-slate-900 text-sm font-medium focus:outline-none focus:border-emerald-500"></select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">UTC Date</label>
-                <input id="dispatchDate" type="date" class="w-full min-h-[52px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 font-medium" />
+                <label for="dispatchDate" class="block text-xs font-semibold text-slate-700 mb-1.5">UTC Date</label>
+                <input id="dispatchDate" type="date" class="w-full min-h-[50px] px-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-900 text-sm font-medium focus:outline-none focus:border-emerald-500" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Cooldown (Days)</label>
-                <select id="dispatchCooldown" class="w-full min-h-[52px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 font-medium">
+                <label for="dispatchCooldown" class="block text-xs font-semibold text-slate-700 mb-1.5">Rotation Cooldown</label>
+                <select id="dispatchCooldown" class="w-full min-h-[50px] px-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-900 text-sm font-medium focus:outline-none focus:border-emerald-500">
                   <option value="14">14 Days</option>
                   <option value="30">30 Days</option>
                   <option value="90" selected>90 Days (Default)</option>
@@ -112,33 +123,51 @@
             </div>
           </div>
 
-          <button id="btnRunDispatch" class="w-full min-h-[48px] bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-xl shadow-sm active:scale-95 transition flex items-center justify-center gap-2">
+          <button id="btnRunDispatch" class="w-full min-h-[50px] bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-2xl shadow-sm active:scale-95 transition flex items-center justify-center gap-2">
             <i data-lucide="shuffle" class="w-4 h-4"></i> Run Verifiable Dispatch
           </button>
         </div>
 
-        <div id="dispatchResultCard" class="hidden bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs space-y-3">
+        <div id="dispatchResultCard" class="hidden bg-white rounded-3xl border border-slate-200/80 p-4 shadow-xs space-y-3.5">
           <div class="flex items-center justify-between">
-            <h3 class="font-poppins font-bold text-sm text-slate-900">Assigned Inspector</h3>
-            <button id="btnToggleBlind" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <h3 class="font-poppins font-bold text-sm text-slate-900">Assigned Inspector</h3>
+            </div>
+            <button id="btnToggleBlind" class="text-[11px] font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-95 transition">
               <i class="fa-solid fa-eye mr-1"></i> Reveal Blind Window
             </button>
           </div>
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between">
-            <div>
-              <p class="font-bold text-sm text-slate-900" id="resInspectorName">-</p>
-              <p class="text-xs text-emerald-700 font-medium" id="resInspectorAgency">-</p>
+
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="user-check" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="font-poppins font-bold text-sm text-slate-900 truncate" id="resInspectorName">-</p>
+                <p class="text-[11px] text-emerald-700 font-medium truncate" id="resInspectorAgency">-</p>
+              </div>
             </div>
-            <span class="font-mono text-xs font-bold bg-white text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200" id="resInspectorId">-</span>
+            <span class="font-mono text-xs font-bold bg-white text-emerald-700 px-2.5 py-1 rounded-xl border border-emerald-200 shrink-0" id="resInspectorId">-</span>
           </div>
-          <div id="blindZoneBox" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600">
-            <span class="font-semibold text-slate-800">Blind Dispatch Window:</span> Zone coordinates masked until 30 mins prior to arrival. Click <em>Reveal Blind Window</em> for demo.
+
+          <div id="blindZoneBox" class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 text-xs text-slate-600 leading-relaxed">
+            <span class="font-semibold text-slate-800">Blind Dispatch Window:</span> Koordinat zona disamarkan hingga 30 menit sebelum jadwal inspeksi. Klik <em>Reveal Blind Window</em> untuk demo.
           </div>
-          <div class="text-[11px] text-slate-500 space-y-1 font-mono bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
-            <div>Seed: <span id="resSeed" class="text-slate-800 break-all">-</span></div>
-            <div>Eligible Pool: <span id="resPoolInfo" class="text-slate-800">-</span></div>
+
+          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-1.5 font-mono text-[11px]">
+            <div class="flex items-center justify-between text-slate-500">
+              <span>Eligible Pool</span>
+              <span id="resPoolInfo" class="text-slate-800 font-semibold">-</span>
+            </div>
+            <div class="text-slate-500">
+              <span>Cryptographic Seed:</span>
+              <div id="resSeed" class="text-slate-800 break-all mt-0.5">-</div>
+            </div>
           </div>
-          <button id="btnStartFromDispatch" class="w-full min-h-[46px] bg-slate-900 text-white font-semibold text-sm rounded-xl active:scale-95 transition flex items-center justify-center gap-2">
+
+          <button id="btnStartFromDispatch" class="w-full min-h-[48px] bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-2xl active:scale-95 transition flex items-center justify-center gap-2">
             <i data-lucide="clipboard-check" class="w-4 h-4"></i> Open Geofenced Inspection
           </button>
         </div>
@@ -193,23 +222,107 @@
         <div id="ledgerFeed" class="space-y-3"></div>
       </section>
 
-      <!-- VIEW 3: GUIDE -->
-      <section id="view-guide" class="hidden space-y-3">
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs space-y-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Integrity-by-Design</span>
-          <h2 class="font-poppins font-bold text-base text-slate-900">Three Pillars of Protection</h2>
-          <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
-            <li><strong class="text-slate-900">1. Al Dhafra Ecosystem:</strong> Waste, spill, emissions, and water findings are cryptographically sealed against post-inspection alteration.</li>
-            <li><strong class="text-slate-900">2. Field Inspectors:</strong> Verifiable SHA-256 random rotation + cooldown prevents conflict of interest and external pressure.</li>
-            <li><strong class="text-slate-900">3. Operators & Regulators:</strong> Instant QR-verified Digital Compliance Certificates & Violation Notices aligned with EAD, DMT, Tadweer, and ADPHC.</li>
-          </ul>
+      <!-- VIEW 3: INTEGRITY-BY-DESIGN & USER GUIDE -->
+      <section id="view-guide" class="hidden space-y-4 pt-1">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">Integrity-by-Design</span>
+          <h2 class="font-poppins font-bold text-lg text-slate-900 mt-2">Platform Architecture & User Guide</h2>
+          <p class="text-xs text-slate-500 leading-relaxed mt-0.5">
+            Panduan lengkap cara kerja <strong>EcoProof (IntegrityEnv)</strong> dalam menjaga keutuhan data inspeksi lingkungan di wilayah Al Dhafra tanpa kompleksitas blockchain berat.
+          </p>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs space-y-2">
-          <h3 class="font-poppins font-bold text-sm text-slate-900">SHA-256 Hash Chaining Formula</h3>
-          <div class="font-mono text-[11px] bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-700 break-all">
+
+        <!-- How to Use (4 Easy Steps) -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-xs space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
+              <i data-lucide="play-circle" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-poppins font-bold text-sm text-slate-900">Cara Penggunaan (4 Langkah Mudah)</h3>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex gap-3 p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">1</span>
+              <div>
+                <p class="font-bold text-slate-900">Verifiable Dispatch</p>
+                <p class="text-slate-600 leading-relaxed mt-0.5">Pilih zona & tanggal di tab <strong>Dispatch</strong>, lalu klik <em>Run Verifiable Dispatch</em> untuk memilih inspektor secara acak matematis (dengan aturan jeda rotasi 14/30/90 hari).</p>
+              </div>
+            </div>
+            <div class="flex gap-3 p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">2</span>
+              <div>
+                <p class="font-bold text-slate-900">Geofenced Check-In (100m)</p>
+                <p class="text-slate-600 leading-relaxed mt-0.5">Tekan tombol <strong>+</strong> di tengah bawah. Aktifkan GPS (atau klik <em>Simulate Lock</em> untuk demo) agar 12 item checklist terbuka.</p>
+              </div>
+            </div>
+            <div class="flex gap-3 p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">3</span>
+              <div>
+                <p class="font-bold text-slate-900">Live Evidence & Dual Sign-Off</p>
+                <p class="text-slate-600 leading-relaxed mt-0.5">Isi checklist (atau klik <em>Sample Audit</em>), ambil foto kamera langsung untuk mengunci hash <span class="font-mono">H_img</span>, tanda tangani berdua (atau pilih <em>Refused to Sign</em>), lalu klik <em>Seal & Anchor Record</em>.</p>
+              </div>
+            </div>
+            <div class="flex gap-3 p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">4</span>
+              <div>
+                <p class="font-bold text-slate-900">Verify Chain & Judge Tamper Demo</p>
+                <p class="text-slate-600 leading-relaxed mt-0.5">Buka tab <strong>Ledger</strong>, tekan ikon perisai hijau untuk memverifikasi rantai SHA-256. Uji ketahanan sistem dengan <em>Simulate DB Edit</em> lalu <em>Restore Authentic</em>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three Pillars -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-xs space-y-3">
+          <h3 class="font-poppins font-bold text-sm text-slate-900">Three Pillars of Protection</h3>
+          <div class="space-y-2 text-xs leading-relaxed">
+            <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
+              <p class="font-bold text-emerald-900">1. Al Dhafra Ecosystem</p>
+              <p class="text-emerald-800 mt-0.5">Temuan limbah, tumpahan kimia, emisi, dan air terkunci permanen terhadap manipulasi pasca-inspeksi.</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <p class="font-bold text-slate-900">2. Honest Field Inspectors</p>
+              <p class="text-slate-600 mt-0.5">Rotasi acak SHA-256 + <em>cooldown</em> melindungi inspektor dari bias kedekatan dan tekanan eksternal.</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <p class="font-bold text-slate-900">3. Operators & Regulators</p>
+              <p class="text-slate-600 mt-0.5">Bukti kepatuhan & notis pelanggaran ber-QR Code dapat diverifikasi secara matematis dalam hitungan milidetik.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Abu Dhabi Regulatory Alignment -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-xs space-y-2.5">
+          <h3 class="font-poppins font-bold text-sm text-slate-900">Abu Dhabi Regulatory Alignment</h3>
+          <div class="grid grid-cols-2 gap-2 text-[11px]">
+            <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <p class="font-bold text-slate-900">EAD</p>
+              <p class="text-slate-500 mt-0.5">Spill, Hazmat & Air Emissions</p>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <p class="font-bold text-slate-900">DMT (Al Dhafra)</p>
+              <p class="text-slate-500 mt-0.5">Dust, Noise & Site Tidiness</p>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <p class="font-bold text-slate-900">Tadweer</p>
+              <p class="text-slate-500 mt-0.5">Waste Segregation & Manifest</p>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <p class="font-bold text-slate-900">ADPHC</p>
+              <p class="text-slate-500 mt-0.5">Water Hygiene & Sanitation</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cryptographic Formula -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-xs space-y-2.5">
+          <h3 class="font-poppins font-bold text-sm text-slate-900">How SHA-256 Hash Chaining Works</h3>
+          <div class="font-mono text-[10.5px] bg-slate-900 text-emerald-300 rounded-2xl p-3.5 break-all leading-relaxed">
             Hₙ = SHA-256(Hₙ₋₁ || Record_ID || Inspector_ID || Zone_ID || Canonical_Payload || H_img || SignOff || Timestamp)
           </div>
-          <p class="text-xs text-slate-500">Any 1-character change in D1 breaks <span class="font-mono">Hₙ</span> and is flagged immediately by <span class="font-mono">IntegrityCore.verifyChain()</span>.</p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Setiap blok mengunci hash blok sebelumnya (<span class="font-mono text-slate-800">Hₙ₋₁</span>) dan hash foto bukti (<span class="font-mono text-slate-800">H_img</span>). Mengubah 1 huruf di database langsung memicu status <strong class="text-rose-600">TAMPER DETECTED</strong> saat verifikasi.
+          </p>
         </div>
       </section>
     </main>

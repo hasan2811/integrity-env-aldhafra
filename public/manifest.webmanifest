@@ -1,6 +1,6 @@
 {
-  "name": "IntegrityEnv — Al Dhafra Environmental Compliance",
-  "short_name": "IntegrityEnv",
+  "name": "EcoProof — SHA-256 Env Integrity",
+  "short_name": "EcoProof",
   "description": "Tamper-evident SHA-256 environmental inspection ledger for Al Dhafra.",
   "start_url": "/",
   "display": "standalone",
