@@ -29,26 +29,49 @@ Full Cloudflare architecture (**Cloudflare Pages + Pages Functions + D1 + R2**) 
 - `schema.sql` — Cloudflare D1 SQLite schema + Al Dhafra master data seed.
 - `wrangler.toml` — Cloudflare Pages, D1, and R2 bindings.
 
-## Safe Deployment (Cloudflare)
+## Safe Deployment & Account Security Guide (Cloudflare)
 
-1. **Create D1 Database & update `database_id` in `wrangler.toml`:**
+### 1. Create & Harden Your Cloudflare Account
+1. Sign up at [dash.cloudflare.com](https://dash.cloudflare.com) using a dedicated corporate/project email.
+2. **Enable 2FA (Mandatory):** Go to **My Profile → Authentication → Two-Factor Authentication** and enable an Authenticator App (TOTP) or Hardware Key.
+3. **Never share your Global API Key.** Create a scoped API Token under **My Profile → API Tokens → Create Token** with least-privilege permissions only:
+   - `Account: Cloudflare Pages (Edit)`
+   - `Account: D1 (Edit)`
+   - `Account: Workers R2 Storage (Edit)`
+4. Store secrets only via Cloudflare Secrets (`wrangler pages secret put`), never in `wrangler.toml` or Git.
+
+### 2. Provision D1, R2 & Auth Secret
+1. **Login via Wrangler CLI:**
+   ```bash
+   npx wrangler login
+   ```
+2. **Create D1 Database & update `database_id` in `wrangler.toml`:**
    ```bash
    npx wrangler d1 create integrity-env-db
    ```
-2. **Apply D1 schema (local & remote):**
+3. **Apply D1 schema (local & remote):**
    ```bash
    npx wrangler d1 execute integrity-env-db --local --file=./schema.sql
    npx wrangler d1 execute integrity-env-db --remote --file=./schema.sql
    ```
-3. **Create R2 Bucket:**
+4. **Create R2 Bucket:**
    ```bash
    npx wrangler r2 bucket create integrity-env-evidence
    ```
-4. **Run local full-stack simulation:**
+5. **Set Production Auth Secret (random 32+ char string):**
    ```bash
-   npx wrangler pages dev public --port 8788
+   npx wrangler pages secret put AUTH_SECRET --project-name=integrity-env-aldhafra
    ```
-5. **Deploy to Cloudflare Pages:**
+6. **Deploy to Cloudflare Pages (or connect GitHub repo `hasan2811/integrity-env-aldhafra`):**
    ```bash
-   npx wrangler pages deploy public
+   npx wrangler pages deploy public --project-name=integrity-env-aldhafra
    ```
+
+### 3. Seeded Demo Accounts (Change Passwords Before Public Launch)
+- `tariq@ecoproof.ae` / `EcoProof@2026` (`INS-01` — Lead Environmental Inspector)
+- `noura@ecoproof.ae` / `EcoProof@2026` (`INS-02` — Municipal Compliance Officer)
+
+### 4. Local Development
+```bash
+npx wrangler pages dev public --port 8788
+```

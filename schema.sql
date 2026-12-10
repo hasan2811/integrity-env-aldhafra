@@ -67,3 +67,18 @@ INSERT OR IGNORE INTO zones (zone_id, name, sector, lat, lng, radius_meters) VAL
 -- Default Cooldown Configuration
 INSERT OR IGNORE INTO app_config (key, value) VALUES
   ('cooldownDays', '90');
+
+-- Authenticated Platform Users (Salted SHA-256 Password Hash)
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT UNIQUE NOT NULL,
+  name TEXT NOT NULL,
+  role TEXT NOT NULL,
+  inspector_id TEXT,
+  password_hash TEXT NOT NULL,
+  active INTEGER NOT NULL DEFAULT 1
+);
+
+INSERT OR IGNORE INTO users (email, name, role, inspector_id, password_hash, active) VALUES
+  ('tariq@ecoproof.ae', 'Tariq Al Mazrouei', 'Lead Environmental Inspector', 'INS-01', '6e20a544383eb9667f960d44e781216224484ae064d93cb99862757921be37a6', 1),
+  ('noura@ecoproof.ae', 'Noura Al Dhaheri', 'Municipal Compliance Officer', 'INS-02', '6e20a544383eb9667f960d44e781216224484ae064d93cb99862757921be37a6', 1);
