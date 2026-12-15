@@ -115,6 +115,16 @@
           <button id="btnLoginSubmit" type="submit" class="w-full min-h-[52px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-2xl shadow-sm active:scale-95 transition flex items-center justify-center gap-2">
             <i data-lucide="log-in" class="w-4 h-4"></i><span>Sign In</span>
           </button>
+
+          <div class="relative flex items-center py-0.5">
+            <div class="flex-grow border-t border-slate-200"></div>
+            <span class="px-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Or Judge / Speaker Access</span>
+            <div class="flex-grow border-t border-slate-200"></div>
+          </div>
+
+          <button id="btnQuickDemoLogin" type="button" class="w-full min-h-[46px] bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs rounded-2xl active:scale-95 transition flex items-center justify-center gap-2">
+            <i data-lucide="zap" class="w-4 h-4 text-emerald-400"></i><span>Quick Demo Sign In (Tariq Al Mazrouei)</span>
+          </button>
         </form>
       </div>
 
@@ -1802,6 +1812,31 @@
       });
     });
 
+    function runQuickDemoLogin() {
+      return withBusyButton($('btnQuickDemoLogin'), 'Entering Demo...', async () => {
+        $('loginErrorBox').classList.add('hidden');
+        try {
+          const res = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ demo: true }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            showLoginError('Demo Unavailable', data.error || 'Unable to start demo session.');
+            return;
+          }
+          applySessionUser(data.user);
+          showToast('Demo Session Active', 'success', `Signed in as ${data.user.name}`);
+          fetchLedger();
+        } catch {
+          showLoginError('Connection Error', 'Unable to reach authentication server.');
+        }
+      });
+    }
+
+    $('btnQuickDemoLogin').addEventListener('click', runQuickDemoLogin);
+
     // Init
     $('dispatchDate').value = new Date().toISOString().slice(0, 10);
     loadCache();
@@ -1810,12 +1845,15 @@
     initSignaturePad('sigInspector');
     initSignaturePad('sigRep');
     lucide.createIcons();
+    const isDemoUrl = new URLSearchParams(location.search).get('demo') === '1';
     fetch('/api/me')
       .then((r) => r.json())
       .then((d) => {
         if (d?.authenticated && d.user) {
           applySessionUser(d.user);
           fetchLedger();
+        } else if (isDemoUrl) {
+          runQuickDemoLogin();
         }
       })
       .catch(() => {});
