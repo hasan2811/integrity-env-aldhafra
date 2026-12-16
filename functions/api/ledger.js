@@ -76,7 +76,7 @@ export async function onRequestGet({ request, env }) {
 
     const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
 
-    const [countRes, recordsRes, latestRes, inspectorsRes, zonesRes, configRes] = await Promise.all([
+    const [countRes, recordsRes, latestRes, zoneTipsRes, inspectorsRes, zonesRes, configRes] = await Promise.all([
       env.DB.prepare(`SELECT COUNT(*) AS total FROM ledger_records ${whereSql}`).bind(...params).first(),
       env.DB.prepare(
         `SELECT seq_id, record_id, inspector_id, zone_id, payload_json, evidence_hash,
@@ -86,10 +86,22 @@ export async function onRequestGet({ request, env }) {
         .bind(...params, limit, offset)
         .all(),
       env.DB.prepare('SELECT hash FROM ledger_records ORDER BY seq_id DESC LIMIT 1').first(),
+      env.DB.prepare(
+        `SELECT lr.zone_id, lr.hash
+         FROM ledger_records lr
+         INNER JOIN (
+           SELECT zone_id, MAX(seq_id) AS max_seq FROM ledger_records GROUP BY zone_id
+         ) latest ON lr.zone_id = latest.zone_id AND lr.seq_id = latest.max_seq`
+      ).all(),
       env.DB.prepare('SELECT id, name, agency, active FROM inspectors WHERE active = 1 ORDER BY id ASC').all(),
       env.DB.prepare('SELECT zone_id, name, sector, lat, lng, radius_meters FROM zones ORDER BY zone_id ASC').all(),
       env.DB.prepare("SELECT value FROM app_config WHERE key = 'cooldownDays'").first(),
     ]);
+
+    const zoneTips = {};
+    for (const row of zoneTipsRes.results || []) {
+      zoneTips[row.zone_id] = row.hash;
+    }
 
     const zones = (zonesRes.results || []).map((z) => ({
       zoneId: z.zone_id,
@@ -108,6 +120,7 @@ export async function onRequestGet({ request, env }) {
       limit,
       offset,
       latestHash: latestRes?.hash || null,
+      zoneTips,
       inspectors: inspectorsRes.results || [],
       zones,
       cooldownDays: Number.isFinite(cooldownDays) ? cooldownDays : DEFAULT_COOLDOWN_DAYS,

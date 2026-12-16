@@ -11,10 +11,10 @@ Sistem tidak menggantikan regulator, melainkan menyediakan **Cryptographic Integ
 
 | Instansi Pemerintah Abu Dhabi | Mandat Pengawasan Utama | Domain Checklist Terkait |
 | :--- | :--- | :--- |
-| **Environment Agency – Abu Dhabi (EAD)** | Regulator lingkungan utama (limbah B3, pencegahan tumpahan kimia/oli, emisi udara, kawasan lindung, & *Judicial Inspection Officers*). | Waste Management, Spill & Chemical Control, Air/Dust/Noise |
+| **Environment Agency – Abu Dhabi (EAD)** | Regulator lingkungan utama & otoritas perizinan transporter limbah (sejak Mei 2024), pencegahan tumpahan kimia/oli, emisi udara, kawasan lindung, & *Judicial Inspection Officers*. | Waste Management, Spill & Chemical Control, Air/Dust/Noise |
 | **Department of Municipalities and Transport (DMT — Al Dhafra Region Municipality)** | Kebersihan area, pencegahan *illegal dumping*, batas kebisingan proyek/pemukiman, dan estetika lingkungan wilayah Al Dhafra. | Air/Dust/Noise, Water & Site Hygiene |
-| **Tadweer (Abu Dhabi Waste Management)** | Pengawasan pemisahan limbah, *waste manifest*, dan verifikasi pengangkut berizin (*Tadweer Licensed ESP*). | Waste Management |
-| **Abu Dhabi Public Health Centre (ADPHC)** | Standar kesehatan lingkungan kerja (kerangka OSHAD-SF), kualitas air minum, sanitasi, dan pencegahan vektor penyakit di lokasi kerja. | Water & Site Hygiene |
+| **Tadweer Group (Abu Dhabi Waste Management)** | Pengelola infrastruktur limbah, pengawasan pemisahan limbah, dan sistem manifest elektronik **Bolisaty**. | Waste Management |
+| **Abu Dhabi Public Health Centre (ADPHC)** | Standar kesehatan lingkungan kerja (kerangka **ADOSH-SF v4.0**, Juli 2024), kualitas air minum, sanitasi, dan pencegahan vektor penyakit di lokasi kerja. | Water & Site Hygiene |
 
 ---
 
@@ -22,8 +22,8 @@ Sistem tidak menggantikan regulator, melainkan menyediakan **Cryptographic Integ
 
 | Domain | Acuan Regulasi | Kode | Kriteria Inspeksi Lapangan | Bukti Foto Terkunci (`H_img`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Waste Management** | Tadweer & EAD | `ENV-01` | Pemisahan limbah domestik, konstruksi, dan B3 sesuai kode warna & label. | Foto langsung area *skip/bin* |
-| | Tadweer & EAD | `ENV-02` | *Waste Manifest* aktif & pengangkutan oleh *Licensed Transporter* (Tadweer ESP). | Foto dokumen manifest aktif |
+| **1. Waste Management** | EAD (Transporter License) & Tadweer Group (Bolisaty) | `ENV-01` | Pemisahan limbah domestik, konstruksi, dan B3 sesuai kode warna & label. | Foto langsung area *skip/bin* |
+| | EAD & Tadweer Group (Bolisaty) | `ENV-02` | Manifest elektronik **Bolisaty** aktif & pengangkutan oleh transporter berizin **EAD** (sejak Mei 2024). | Foto dokumen manifest Bolisaty |
 | | Tadweer & EAD | `ENV-03` | Tidak ada *illegal dumping*, penimbunan ilegal, atau pembakaran limbah terbuka. | Foto perimeter lokasi |
 | **2. Spill & Chemical Control** | EAD | `ENV-04` | Bahan kimia, BBM, dan oli disimpan di atas *secondary containment* (bunding min. 110%). | Foto *bunding* / *drip tray* |
 | | EAD | `ENV-05` | *Spill kit* tersedia lengkap dan mudah diakses di dekat area bahan berbahaya & pengisian BBM. | Foto isi *spill kit* |
@@ -46,8 +46,8 @@ Sistem tidak menggantikan regulator, melainkan menyediakan **Cryptographic Integ
 ## 3. Standar Internasional & Teknis yang Diacu
 1. **NIST FIPS PUB 180-4 (Secure Hash Standard):** Spesifikasi resmi algoritma SHA-256.
 2. **ISO 14001:2015:** Sistem Manajemen Lingkungan (*Environmental Management Systems*).
-3. **ISO 37001:2016:** Sistem Manajemen Anti-Penyuapan (*Conflict-of-Interest Prevention & Audit Objectivity*).
-4. **OSHAD-SF (Abu Dhabi Occupational Safety & Health System Framework):** Kepatuhan kesehatan lingkungan kerja.
+3. **ISO 37001:2025 (Klausul 9.2.4):** Sistem Manajemen Anti-Penyuapan (*Auditor Objectivity & Rotation / Conflict-of-Interest Prevention*).
+4. **ADOSH-SF v4.0 (ADPHC, Juli 2024):** Kerangka kerja Sistem Kesehatan Lingkungan & Keselamatan Kerja Abu Dhabi.
 
 ---
 
@@ -60,4 +60,4 @@ Seluruh teks UI, label tombol, pesan error, dan slide presentasi **wajib** mengg
 | *Stop Corrupt Inspectors* | **Conflict-of-Interest Prevention & Objectivity** |
 | *Catch Fake Reports* | **Tamper-Evident Audit Trail / Data Immutability** |
 | *Cheating Contractor* | **Verifiable Environmental Accountability** |
-| *HSE* (di konteks Track 1 ini) | **Environmental Compliance / Environmental Inspection** |
+| *Terminologi Non-Lingkungan* (di konteks Track 1 ini) | **Environmental Compliance / Environmental Inspection** |

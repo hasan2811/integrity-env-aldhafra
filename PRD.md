@@ -11,7 +11,7 @@
 ## 1. Executive Summary & Vision
 **IntegrityEnv** adalah platform inspeksi kepatuhan lingkungan berbasis *mobile-first* yang menerapkan arsitektur **Integrity-by-Design** untuk membangun **Tamper-Evident Audit Trail** dan **Data Immutability** menggunakan teknologi kriptografi native **SHA-256** (tanpa biaya maupun kompleksitas *blockchain* berat).
 
-Aplikasi ini dirancang untuk kawasan industri, energi, dan infrastruktur di Al Dhafra dengan menyelaraskan 12 kriteria inspeksi terhadap regulasi **EAD**, **DMT (Al Dhafra Region Municipality)**, **Tadweer**, dan **ADPHC**. Sistem melindungi tiga pihak sekaligus:
+Aplikasi ini dirancang untuk kawasan industri, energi, dan infrastruktur di Al Dhafra dengan menyelaraskan 12 kriteria inspeksi terhadap regulasi **EAD** (termasuk perizinan transporter limbah sejak Mei 2024), **DMT (Al Dhafra Region Municipality)**, **Tadweer Group** (manifest elektronik **Bolisaty**), **ADPHC (ADOSH-SF v4.0, Juli 2024)**, dan **ISO 37001:2025 (Klausul 9.2.4)**. Sistem melindungi tiga pihak sekaligus:
 1. **Ekosistem Al Dhafra:** Memastikan pelanggaran limbah, tumpahan kimia, emisi, dan air tercatat akurat tanpa manipulasi.
 2. **Inspektor yang Jujur:** Melindungi inspektor dari bias kedekatan (*familiarity bias*), konflik kepentingan, dan tekanan eksternal melalui penugasan acak matematis.
 3. **Operator & Regulator:** Menyediakan bukti kepatuhan (*Digital Compliance Certificate* / *Digital Violation Notice*) ber-QR Code yang dapat diverifikasi secara matematis dalam hitungan milidetik.

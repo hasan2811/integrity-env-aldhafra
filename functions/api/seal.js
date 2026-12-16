@@ -82,11 +82,20 @@ export async function onRequestPost({ request, env }) {
       }
     }
 
-    const latest = await env.DB.prepare('SELECT hash FROM ledger_records ORDER BY seq_id DESC LIMIT 1').first();
+    const latest = await env.DB.prepare('SELECT hash FROM ledger_records WHERE zone_id = ? ORDER BY seq_id DESC LIMIT 1')
+      .bind(zoneId)
+      .first();
     const expectedPrevHash = latest?.hash || GENESIS_HASH;
 
     if (rawRecord?.prevHash && rawRecord.prevHash !== expectedPrevHash) {
-      return errorJson('Chain tip changed (prevHash conflict). Please refresh ledger and retry.', 409);
+      return json(
+        {
+          error: `Chain tip changed for ${zoneId} (prevHash conflict). Please refresh ledger and retry.`,
+          expectedPrevHash,
+          zoneId,
+        },
+        409
+      );
     }
 
     const sealed = await sealRecord({
@@ -96,6 +105,13 @@ export async function onRequestPost({ request, env }) {
       zoneId,
       payload,
       evidenceHash,
+      evidenceHashes: rawRecord?.evidenceHashes,
+      evidenceMode: rawRecord?.evidenceMode,
+      permitNumber: rawRecord?.permitNumber,
+      witnessConfirmation: rawRecord?.witnessConfirmation,
+      dispatchSeed: rawRecord?.dispatchSeed,
+      inspectorPoolHash: rawRecord?.inspectorPoolHash,
+      signOffHashes: rawRecord?.signOffHashes,
       signOffStatus,
       timestamp,
     });
@@ -137,7 +153,14 @@ export async function onRequestPost({ request, env }) {
     } catch (dbErr) {
       const msg = String(dbErr?.message || dbErr);
       if (msg.includes('UNIQUE constraint failed')) {
-        return errorJson('Concurrent seal detected (UNIQUE prev_hash/record_id). Refresh and retry.', 409);
+        return json(
+          {
+            error: `Concurrent seal detected for ${zoneId} (UNIQUE zone_id, prev_hash). Refresh and retry.`,
+            expectedPrevHash,
+            zoneId,
+          },
+          409
+        );
       }
       throw dbErr;
     }

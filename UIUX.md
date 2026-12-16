@@ -1,6 +1,6 @@
-# UIUX.md —  Mobile-First Design System (Standard)
+# UIUX.md — EcoProof Mobile-First Design System (Field Compliance Standard)
 
-Dokumen ini adalah panduan standar desain UI/UX untuk aplikasi web *mobile-first* berbasis **Single-File HTML + Tailwind CSS**. Dirancang khusus untuk aplikasi operasional lapangan (HSSE, Inspeksi, Tracker, & Dashboard) dengan fokus pada kecepatan akses, keterbacaan tinggi di bawah sinar matahari (*light-mode*), dan *feedback* visual yang instan.
+Dokumen ini adalah panduan standar desain UI/UX untuk aplikasi web *mobile-first* berbasis **Single-File HTML + Tailwind CSS**. Dirancang khusus untuk aplikasi operasional lapangan (Environmental Compliance, Inspeksi, Tracker, & Dashboard) dengan fokus pada kecepatan akses, keterbacaan tinggi di bawah sinar matahari (*light-mode*), dan *feedback* visual yang instan.
 
 ---
 

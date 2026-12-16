@@ -1,30 +1,30 @@
 /**
- * IntegrityCore SDK (v1.0.0)
+ * IntegrityCore SDK (v1.1.0)
  * ---------------------------------------------------------------------------
  * Lightweight, zero-dependency Cryptographic Integrity Layer for field
  * inspections, compliance audits, and tamper-evident record keeping.
  *
  * Implements:
- *  1. Verifiable Random Inspector Assignment (Deterministic SHA-256 + Cooldown)
- *  2. Geo-Locked Media & Evidence Hashing (H_img)
- *  3. Sequential SHA-256 Hash Chaining (Tamper-Evident Audit Trail)
- *  4. Independent Chain & Assignment Verification Engine
+ *  1. Verifiable Random Inspector Assignment (Deterministic SHA-256 + Cooldown + Oldest-Visit Subset Fallback)
+ *  2. Geo-Locked Media & Multi-Evidence Hashing (H_img) + Restricted Zone Mode
+ *  3. Sequential SHA-256 Hash Chaining + Cascading Link Verification
+ *  4. Haversine & GeoJSON Polygon Geofencing + Daily Merkle Root Aggregation
  *
- * Standards: NIST FIPS PUB 180-4 (SHA-256), ISO 14001, ISO 37001
- * Environments: Browser (ES Modules / PWA), Next.js / React, Cloudflare Workers, Node.js 18+
+ * Standards: NIST FIPS PUB 180-4 (SHA-256), ISO 14001:2015, ISO 37001:2025 (Clause 9.2.4), ADOSH-SF v4.0
+ * Environments: Browser (ES Modules / PWA), Cloudflare Workers, Node.js 18+
  * License: MIT
  */
 
 export const GENESIS_HASH = '0'.repeat(64);
 export const DEFAULT_COOLDOWN_DAYS = 90;
+export const EVIDENCE_MODE_RESTRICTED = 'RESTRICTED_ZONE_NO_PHOTO';
 
 /**
  * Deterministically serializes any JavaScript value by sorting object keys
- * recursively. Ensures identical payloads always produce identical SHA-256 hashes
- * regardless of database or JSON parser key ordering.
+ * recursively.
  *
- * @param {*} value - Any JSON-serializable value
- * @returns {string} Canonical JSON string
+ * @param {*} value
+ * @returns {string}
  */
 export function canonicalStringify(value) {
   if (value === null || typeof value !== 'object') {
@@ -40,12 +40,6 @@ export function canonicalStringify(value) {
   return '{' + entries.join(',') + '}';
 }
 
-/**
- * Converts a string, ArrayBuffer, or Uint8Array into a Uint8Array.
- *
- * @param {string|ArrayBuffer|Uint8Array} input
- * @returns {Uint8Array}
- */
 function toUint8Array(input) {
   if (input instanceof Uint8Array) return input;
   if (input instanceof ArrayBuffer) return new Uint8Array(input);
@@ -54,11 +48,10 @@ function toUint8Array(input) {
 }
 
 /**
- * Computes a lowercase 64-character hexadecimal SHA-256 digest using the
- * standard Web Crypto API (supported in all modern browsers, Deno, Edge, and Node 18+).
+ * Computes a lowercase 64-character hexadecimal SHA-256 digest using Web Crypto API.
  *
  * @param {string|ArrayBuffer|Uint8Array} input
- * @returns {Promise<string>} 64-char hex SHA-256 hash
+ * @returns {Promise<string>}
  */
 export async function sha256(input) {
   const subtle = globalThis?.crypto?.subtle;
@@ -81,9 +74,9 @@ export async function sha256(input) {
  *   H_img = SHA-256(Image_Binary || GPS_Coords || Timestamp)
  *
  * @param {Object} params
- * @param {Blob|File|ArrayBuffer|Uint8Array|string} params.media - Captured file/blob, bytes, or base64/dataURL string
- * @param {string|{lat:number, lng:number}} params.gpsCoords - GPS coordinates at capture time
- * @param {string} [params.timestamp] - ISO-8601 UTC timestamp
+ * @param {Blob|File|ArrayBuffer|Uint8Array|string} params.media
+ * @param {string|{lat:number, lng:number}} params.gpsCoords
+ * @param {string} [params.timestamp]
  * @returns {Promise<{evidenceHash: string, gpsCoords: string, timestamp: string}>}
  */
 export async function hashEvidence({ media, gpsCoords, timestamp = new Date().toISOString() }) {
@@ -116,13 +109,6 @@ export async function hashEvidence({ media, gpsCoords, timestamp = new Date().to
   };
 }
 
-/**
- * Computes the number of whole days between two ISO date strings.
- *
- * @param {string} earlierIso
- * @param {string} laterIso
- * @returns {number}
- */
 function daysBetween(earlierIso, laterIso) {
   const t1 = Date.parse(earlierIso);
   const t2 = Date.parse(laterIso);
@@ -131,20 +117,12 @@ function daysBetween(earlierIso, laterIso) {
 }
 
 /**
- * Verifiable Random Inspector Assignment with Automated Cooldown Rule.
- *
- * Formula:
- *   Seed_t = SHA-256(Date_t || H_(n-1) || Zone_ID)
- *   Assigned_Index = BigInt('0x' + Seed_t.slice(0, 16)) % BigInt(k)
+ * Verifiable Random Inspector Assignment with Automated Cooldown Rule (ISO 37001:2025 Clause 9.2.4).
+ * When all inspectors are inside the cooldown window, restricts the fallback pool
+ * strictly to the subset of inspectors with the oldest visit date to the zone.
  *
  * @param {Object} params
- * @param {string} params.date - Scheduled UTC date (e.g. '2026-12-01')
- * @param {string} [params.lastHash=GENESIS_HASH] - Hash of the latest sealed ledger record
- * @param {string} params.zoneId - Target site/zone identifier
- * @param {Array<string|Object>} params.inspectors - Active inspectors (string IDs or objects with `id`)
- * @param {Array<{inspectorId:string, zoneId:string, date?:string, timestamp?:string}>} [params.history=[]] - Past inspection history
- * @param {number} [params.cooldownDays=90] - Minimum rotation cooldown in days
- * @returns {Promise<Object>} Deterministic, auditable dispatch result
+ * @returns {Promise<Object>}
  */
 export async function assignInspector({
   date,
@@ -163,7 +141,6 @@ export async function assignInspector({
 
   const getId = (insp) => (typeof insp === 'string' ? insp : insp.id);
 
-  // Build map of most recent audit date per inspector for this zoneId
   const lastVisitByInspector = new Map();
   for (const entry of history) {
     if (entry.zoneId !== zoneId) continue;
@@ -200,23 +177,21 @@ export async function assignInspector({
   let activePool = eligiblePool;
   let fallbackUsed = false;
 
-  // Edge case: if all inspectors are inside the cooldown window, pick from those with the oldest visit
+  // Fallback: take ONLY the subset of inspectors with the oldest visit timestamp
   if (activePool.length === 0) {
     fallbackUsed = true;
-    activePool = [...inspectors].sort((a, b) => {
-      const da = Date.parse(lastVisitByInspector.get(getId(a)) || '1970-01-01');
-      const db = Date.parse(lastVisitByInspector.get(getId(b)) || '1970-01-01');
-      return da - db;
-    });
+    const visitTimes = inspectors.map((insp) =>
+      Date.parse(lastVisitByInspector.get(getId(insp)) || '1970-01-01T00:00:00Z')
+    );
+    const oldestTime = Math.min(...visitTimes);
+    activePool = inspectors.filter((_, idx) => visitTimes[idx] === oldestTime);
   }
 
-  // Sort eligible pool by ID for deterministic ordering across runtimes
   const sortedPool = [...activePool].sort((a, b) => getId(a).localeCompare(getId(b)));
 
   const seedInput = `${date}||${lastHash}||${zoneId}`;
   const seed = await sha256(seedInput);
 
-  // Use 64-bit unsigned integer slice via BigInt to avoid JS Number precision issues
   const seedInt = BigInt('0x' + seed.slice(0, 16));
   const assignedIndex = Number(seedInt % BigInt(sortedPool.length));
   const assignedInspector = sortedPool[assignedIndex];
@@ -239,12 +214,12 @@ export async function assignInspector({
 }
 
 /**
- * Computes the canonical SHA-256 hash for a single ledger record:
- *   H_n = SHA-256(H_(n-1) || Record_ID_n || Inspector_ID || Zone_ID ||
- *                 Canonical_Payload || H_img || SignOff_Status || Timestamp)
+ * Computes the canonical SHA-256 hash for a single ledger record.
+ * Supports single `evidenceHash` or `evidenceHashes[]`, plus optional
+ * `dispatchSeed`, `inspectorPoolHash`, and `signOffHashes`.
  *
  * @param {Object} record
- * @returns {Promise<string>} 64-char hex SHA-256 hash
+ * @returns {Promise<string>}
  */
 export async function computeRecordHash({
   prevHash = GENESIS_HASH,
@@ -253,37 +228,43 @@ export async function computeRecordHash({
   zoneId,
   payload,
   evidenceHash = 'NONE',
+  evidenceHashes,
   signOffStatus = 'DUAL_SIGNED',
   timestamp,
+  dispatchSeed,
+  inspectorPoolHash,
+  signOffHashes,
 }) {
   const serializedPayload = canonicalStringify(payload ?? {});
-  const preimage = [
+  const normalizedEvidence =
+    Array.isArray(evidenceHashes) && evidenceHashes.length > 0
+      ? canonicalStringify(evidenceHashes)
+      : String(evidenceHash);
+
+  const parts = [
     prevHash,
     String(recordId),
     String(inspectorId),
     String(zoneId),
     serializedPayload,
-    String(evidenceHash),
+    normalizedEvidence,
     String(signOffStatus),
     String(timestamp),
-  ].join('||');
+  ];
 
-  return sha256(preimage);
+  if (dispatchSeed !== undefined || inspectorPoolHash !== undefined || signOffHashes !== undefined) {
+    parts.push(canonicalStringify({ dispatchSeed, inspectorPoolHash, signOffHashes }));
+  }
+
+  return sha256(parts.join('||'));
 }
 
 /**
  * Seals an inspection or audit record into an immutable hash-chained block.
+ * Validates `RESTRICTED_ZONE_NO_PHOTO` requires `permitNumber` or `witnessConfirmation`.
  *
  * @param {Object} params
- * @param {string} [params.prevHash=GENESIS_HASH] - Hash of the previous record in the ledger
- * @param {string} params.recordId - Unique sequential or UUID record identifier
- * @param {string} params.inspectorId - Assigned inspector ID
- * @param {string} params.zoneId - Site/zone/facility ID
- * @param {Object} params.payload - Arbitrary domain payload (checklist items, scores, remarks, etc.)
- * @param {string} [params.evidenceHash='NONE'] - SHA-256 hash of captured field media
- * @param {string} [params.signOffStatus='DUAL_SIGNED'] - e.g. 'DUAL_SIGNED' | 'REFUSED_TO_SIGN' | 'SINGLE_SIGNED'
- * @param {string} [params.timestamp] - ISO-8601 UTC timestamp
- * @returns {Promise<Object>} Sealed ledger block ready for storage
+ * @returns {Promise<Object>}
  */
 export async function sealRecord({
   prevHash = GENESIS_HASH,
@@ -292,11 +273,40 @@ export async function sealRecord({
   zoneId,
   payload,
   evidenceHash = 'NONE',
+  evidenceHashes,
+  evidenceMode,
+  permitNumber,
+  witnessConfirmation,
   signOffStatus = 'DUAL_SIGNED',
   timestamp = new Date().toISOString(),
+  dispatchSeed,
+  inspectorPoolHash,
+  signOffHashes,
 }) {
   if (!recordId || !inspectorId || !zoneId) {
     throw new Error('recordId, inspectorId, and zoneId are required to seal a record.');
+  }
+
+  const effectiveMode =
+    evidenceMode || (evidenceHash === EVIDENCE_MODE_RESTRICTED ? EVIDENCE_MODE_RESTRICTED : undefined);
+  let effectivePayload = payload ?? {};
+  let effectiveEvidenceHash = evidenceHash;
+
+  if (effectiveMode === EVIDENCE_MODE_RESTRICTED) {
+    const permit = String(permitNumber || effectivePayload.permitNumber || '').trim();
+    const witness = String(witnessConfirmation || effectivePayload.witnessConfirmation || '').trim();
+    if (!permit && !witness) {
+      throw new Error(
+        'RESTRICTED_ZONE_NO_PHOTO requires either permitNumber or witnessConfirmation.'
+      );
+    }
+    effectiveEvidenceHash = EVIDENCE_MODE_RESTRICTED;
+    effectivePayload = {
+      ...effectivePayload,
+      evidenceMode: EVIDENCE_MODE_RESTRICTED,
+      ...(permit ? { permitNumber: permit } : {}),
+      ...(witness ? { witnessConfirmation: witness } : {}),
+    };
   }
 
   const hash = await computeRecordHash({
@@ -304,18 +314,27 @@ export async function sealRecord({
     recordId,
     inspectorId,
     zoneId,
-    payload,
-    evidenceHash,
+    payload: effectivePayload,
+    evidenceHash: effectiveEvidenceHash,
+    evidenceHashes,
     signOffStatus,
     timestamp,
+    dispatchSeed,
+    inspectorPoolHash,
+    signOffHashes,
   });
 
   return {
     recordId,
     inspectorId,
     zoneId,
-    payload,
-    evidenceHash,
+    payload: effectivePayload,
+    evidenceHash: effectiveEvidenceHash,
+    ...(Array.isArray(evidenceHashes) && evidenceHashes.length > 0 ? { evidenceHashes } : {}),
+    ...(effectiveMode ? { evidenceMode: effectiveMode } : {}),
+    ...(dispatchSeed !== undefined ? { dispatchSeed } : {}),
+    ...(inspectorPoolHash !== undefined ? { inspectorPoolHash } : {}),
+    ...(signOffHashes !== undefined ? { signOffHashes } : {}),
     signOffStatus,
     timestamp,
     prevHash,
@@ -325,11 +344,12 @@ export async function sealRecord({
 
 /**
  * Independently verifies an entire sequential hash chain from record 0 to N-1.
- * Detects both direct payload tampering (HASH_MISMATCH) and broken chain links (LINK_MISMATCH).
+ * Advances `expectedPrevHash` with the recomputed hash so post-sealing edits
+ * surface both `HASH_MISMATCH` and `CASCADING_LINK_MISMATCH` on subsequent blocks.
  *
- * @param {Array<Object>} records - Ordered array of sealed ledger blocks
- * @param {string} [genesisHash=GENESIS_HASH] - Expected prevHash of record 0
- * @returns {Promise<Object>} Full cryptographic audit report
+ * @param {Array<Object>} records
+ * @param {string} [genesisHash=GENESIS_HASH]
+ * @returns {Promise<Object>}
  */
 export async function verifyChain(records, genesisHash = GENESIS_HASH) {
   const start = typeof performance !== 'undefined' ? performance.now() : Date.now();
@@ -344,19 +364,20 @@ export async function verifyChain(records, genesisHash = GENESIS_HASH) {
   for (let i = 0; i < records.length; i++) {
     const rec = records[i];
 
-    // 1. Verify chain pointer continuity
     if (rec.prevHash !== expectedPrevHash) {
+      const hasPriorHashMismatch = issues.some((iss) => iss.type === 'HASH_MISMATCH');
       issues.push({
         index: i,
         recordId: rec.recordId,
-        type: 'LINK_MISMATCH',
+        type: hasPriorHashMismatch ? 'CASCADING_LINK_MISMATCH' : 'LINK_MISMATCH',
         expectedPrevHash,
         actualPrevHash: rec.prevHash,
-        message: `Chain link broken at Record ${rec.recordId} (index ${i}).`,
+        message: hasPriorHashMismatch
+          ? `Cascading chain link break at Record ${rec.recordId} (index ${i}) due to upstream modification.`
+          : `Chain link broken at Record ${rec.recordId} (index ${i}).`,
       });
     }
 
-    // 2. Recompute cryptographic hash from current record fields
     const recomputedHash = await computeRecordHash({
       prevHash: rec.prevHash,
       recordId: rec.recordId,
@@ -364,8 +385,12 @@ export async function verifyChain(records, genesisHash = GENESIS_HASH) {
       zoneId: rec.zoneId,
       payload: rec.payload,
       evidenceHash: rec.evidenceHash,
+      evidenceHashes: rec.evidenceHashes,
       signOffStatus: rec.signOffStatus,
       timestamp: rec.timestamp,
+      dispatchSeed: rec.dispatchSeed,
+      inspectorPoolHash: rec.inspectorPoolHash,
+      signOffHashes: rec.signOffHashes,
     });
 
     if (recomputedHash !== rec.hash) {
@@ -379,8 +404,7 @@ export async function verifyChain(records, genesisHash = GENESIS_HASH) {
       });
     }
 
-    // Advance pointer using the recomputed hash so cascading breaks are surfaced clearly
-    expectedPrevHash = rec.hash;
+    expectedPrevHash = recomputedHash;
   }
 
   const end = typeof performance !== 'undefined' ? performance.now() : Date.now();
@@ -400,13 +424,7 @@ export async function verifyChain(records, genesisHash = GENESIS_HASH) {
 
 /**
  * Independently verifies that a past inspector assignment was mathematically
- * derived from the published seed and cooldown rules (anti-override check).
- *
- * @param {Object} claimedAssignment - Output previously produced by assignInspector()
- * @param {Object} context
- * @param {Array<string|Object>} context.inspectors - Active inspector pool at assignment time
- * @param {Array<Object>} [context.history=[]] - Historical inspection records prior to assignment
- * @returns {Promise<{valid: boolean, expectedInspectorId: string, claimedInspectorId: string, expectedSeed: string}>}
+ * derived from the published seed and cooldown rules.
  */
 export async function verifyAssignment(claimedAssignment, { inspectors, history = [] }) {
   const recomputed = await assignInspector({
@@ -431,12 +449,86 @@ export async function verifyAssignment(claimedAssignment, { inspectors, history 
 }
 
 /**
- * Default namespace export for convenient single-object importing:
- *   import IntegrityCore from './integrity-core.js';
+ * Computes Haversine distance in meters between two {lat, lng} points.
  */
+export function haversineDistanceMeters(p1, p2) {
+  const R = 6371000;
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dLat = toRad(p2.lat - p1.lat);
+  const dLng = toRad(p2.lng - p1.lng);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(p1.lat)) * Math.cos(toRad(p2.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+/**
+ * Ray-casting Point-in-Polygon check for GeoJSON Polygon or ring of [lng, lat] / {lat, lng}.
+ *
+ * @param {{lat:number, lng:number}|[number,number]} point
+ * @param {Object|Array} polygon - GeoJSON Polygon or array of coordinates
+ * @returns {boolean}
+ */
+export function isPointInPolygon(point, polygon) {
+  const ptLng = Array.isArray(point) ? point[0] : point.lng;
+  const ptLat = Array.isArray(point) ? point[1] : point.lat;
+  const ring = polygon?.type === 'Polygon' ? polygon.coordinates?.[0] : polygon;
+  if (!Array.isArray(ring) || ring.length < 3) return false;
+
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = Array.isArray(ring[i]) ? ring[i][0] : ring[i].lng;
+    const yi = Array.isArray(ring[i]) ? ring[i][1] : ring[i].lat;
+    const xj = Array.isArray(ring[j]) ? ring[j][0] : ring[j].lng;
+    const yj = Array.isArray(ring[j]) ? ring[j][1] : ring[j].lat;
+
+    const intersect =
+      yi > ptLat !== yj > ptLat &&
+      ptLng < ((xj - xi) * (ptLat - yi)) / (yj - yi || 1e-12) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+/**
+ * Checks whether a point is within a zone (supports GeoJSON Polygon or Haversine radius).
+ */
+export function checkGeofence(point, zone) {
+  if (zone?.polygon) {
+    return { allowed: isPointInPolygon(point, zone.polygon), mode: 'POLYGON', distanceMeters: 0 };
+  }
+  const distanceMeters = haversineDistanceMeters(point, { lat: zone.lat, lng: zone.lng });
+  const radius = zone.radiusMeters ?? 100;
+  return { allowed: distanceMeters <= radius, mode: 'RADIUS', distanceMeters };
+}
+
+/**
+ * Computes a deterministic SHA-256 Daily Merkle Root from an ordered list of zone tip/record hashes.
+ *
+ * @param {Array<string>} hashes
+ * @returns {Promise<string>}
+ */
+export async function computeDailyMerkleRoot(hashes) {
+  if (!Array.isArray(hashes) || hashes.length === 0) {
+    return GENESIS_HASH;
+  }
+  let level = hashes.map((h) => String(h));
+  while (level.length > 1) {
+    const next = [];
+    for (let i = 0; i < level.length; i += 2) {
+      const left = level[i];
+      const right = i + 1 < level.length ? level[i + 1] : level[i];
+      next.push(await sha256(`${left}||${right}`));
+    }
+    level = next;
+  }
+  return level[0];
+}
+
 export const IntegrityCore = {
   GENESIS_HASH,
   DEFAULT_COOLDOWN_DAYS,
+  EVIDENCE_MODE_RESTRICTED,
   canonicalStringify,
   sha256,
   hashEvidence,
@@ -445,6 +537,10 @@ export const IntegrityCore = {
   sealRecord,
   verifyChain,
   verifyAssignment,
+  haversineDistanceMeters,
+  isPointInPolygon,
+  checkGeofence,
+  computeDailyMerkleRoot,
 };
 
 export default IntegrityCore;

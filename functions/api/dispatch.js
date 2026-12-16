@@ -32,7 +32,7 @@ export async function onRequestPost({ request, env }) {
     }
 
     const [latestRes, inspectorsRes, historyRes] = await Promise.all([
-      env.DB.prepare('SELECT hash FROM ledger_records ORDER BY seq_id DESC LIMIT 1').first(),
+      env.DB.prepare('SELECT hash FROM ledger_records WHERE zone_id = ? ORDER BY seq_id DESC LIMIT 1').bind(zoneId).first(),
       env.DB.prepare('SELECT id, name, agency FROM inspectors WHERE active = 1 ORDER BY id ASC').all(),
       env.DB.prepare('SELECT inspector_id, zone_id, timestamp FROM ledger_records ORDER BY seq_id ASC').all(),
     ]);

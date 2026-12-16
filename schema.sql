@@ -39,9 +39,13 @@ CREATE TABLE IF NOT EXISTS ledger_records (
   evidence_r2_key TEXT,
   sign_off_status TEXT NOT NULL,
   timestamp TEXT NOT NULL,
-  prev_hash TEXT UNIQUE NOT NULL,
-  hash TEXT UNIQUE NOT NULL
+  prev_hash TEXT NOT NULL,
+  hash TEXT UNIQUE NOT NULL,
+  UNIQUE(zone_id, prev_hash)
 );
+
+CREATE INDEX IF NOT EXISTS idx_ledger_zone_ts ON ledger_records(zone_id, timestamp);
+CREATE INDEX IF NOT EXISTS idx_ledger_seq_id ON ledger_records(seq_id);
 
 CREATE TABLE IF NOT EXISTS app_config (
   key TEXT PRIMARY KEY,
