@@ -1,5 +1,5 @@
 /**
- * IntegrityCore SDK (v1.1.0)
+ * IntegrityCore SDK (v1.2.0)
  * ---------------------------------------------------------------------------
  * Lightweight, zero-dependency Cryptographic Integrity Layer for field
  * inspections, compliance audits, and tamper-evident record keeping.

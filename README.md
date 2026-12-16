@@ -1,6 +1,8 @@
-# EcoProof (v1.1) — SHA-256 Environmental Integrity Platform
+# EcoProof (v1.2.0) — SHA-256 Environmental Integrity Platform
 
-Full Cloudflare architecture (**Cloudflare Pages + Pages Functions + D1 + R2**) powered by the zero-dependency `IntegrityCore` v1.1.0 SHA-256 SDK for Al Dhafra environmental compliance.
+> **Project Naming Note:** **EcoProof** (`v1.2.0 • Build 2026.12`) is the production web application implementing the **IntegrityEnv** architecture and `IntegrityCore` v1.2.0 SDK in this repository (`integrity-env-aldhafra`).
+
+Full Cloudflare architecture (**Cloudflare Pages + Pages Functions + D1 + R2**) powered by the zero-dependency `IntegrityCore` v1.2.0 SHA-256 SDK for Al Dhafra environmental compliance.
 
 - **Live Demo (1-Click Judge Access):** `https://integrity-env-aldhafra.pages.dev/?demo=1`
 - **Demo Credentials:** `tariq@ecoproof.ae` / `EcoProof@2026` (and `noura@ecoproof.ae` / `EcoProof@2026`)
@@ -25,7 +27,7 @@ Full Cloudflare architecture (**Cloudflare Pages + Pages Functions + D1 + R2**) 
 - **Department of Municipalities and Transport (DMT — Al Dhafra Region Municipality):** Dust, ambient noise, and site tidiness.
 - **International Standards:** `NIST FIPS PUB 180-4` (SHA-256), `ISO 14001:2015`, and `ISO 37001:2025` (Clause 9.2.4 on auditor objectivity and rotation).
 
-## What's New in v1.1
+## What's New in v1.2.0
 
 - **Oldest-Visit Subset Fallback:** `assignInspector()` restricts full-cooldown fallback strictly to the subset of inspectors with the oldest visit to that zone before applying BigInt modulo.
 - **Cascading Link Verification:** `verifyChain()` advances `expectedPrevHash` with the recomputed hash so any single-character edit surfaces both `HASH_MISMATCH` and `CASCADING_LINK_MISMATCH`.

@@ -1,10 +1,10 @@
 # PRD.md — IntegrityEnv (Al Dhafra Cryptographic Environmental Inspection Platform)
 
-**Product Name:** IntegrityEnv (powered by `IntegrityCore` SDK)  
+**Product Name:** EcoProof (IntegrityEnv Architecture, powered by `IntegrityCore` v1.2.0 SDK)  
 **Track:** Track 1: Environment — Tatweer Hackathon (Edition 2, Al Dhafra, UAE)  
 **Target Region:** Al Dhafra Region, Emirate of Abu Dhabi, UAE  
 **Design System Reference:** `UIUX.md` (Mobile-First 430px Frame, Strict Light-Mode, Emerald `#059669` + Slate `#f8fafc`)  
-**Version:** 1.0 (Production MVP Blueprint for Antigravity IDE)
+**Version:** 1.2.0 (Production-Ready MVP — Build 2026.12)
 
 ---
 
