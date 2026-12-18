@@ -27,6 +27,24 @@ Full Cloudflare architecture (**Cloudflare Pages + Pages Functions + D1 + R2**) 
 - **Department of Municipalities and Transport (DMT — Al Dhafra Region Municipality):** Dust, ambient noise, and site tidiness.
 - **International Standards:** `NIST FIPS PUB 180-4` (SHA-256), `ISO 14001:2015`, and `ISO 37001:2025` (Clause 9.2.4 on auditor objectivity and rotation).
 
+## Changes since Milestone 3
+
+- **Fallback & Cascading Chain Verification (`d352f61`, `32093de`):** Fixed `assignInspector()` full-cooldown fallback to restrict selection strictly to the oldest-visit inspector subset, and updated `verifyChain()` to surface both `HASH_MISMATCH` and `CASCADING_LINK_MISMATCH`.
+- **Restricted Zone & Field UX:** Added `RESTRICTED_ZONE_NO_PHOTO` (`NGPD/CICPA`) mode with mandatory `permitNumber` / `witnessConfirmation` and **Quick Reason Chips** on `FAIL` / `N/A` items.
+- **Per-Zone Partitioning & Polygon Geofencing:** Added GeoJSON `isPointInPolygon()` geofencing, `computeDailyMerkleRoot()`, and per-zone chain partitioning (`UNIQUE(zone_id, prev_hash)`) in Cloudflare D1 with `409 Conflict` resync.
+- **2024–2025 Regulatory Alignment:** Updated standards to **ADOSH-SF v4.0** (ADPHC, July 2024), **EAD** waste transporter licensing & **Tadweer Group Bolisaty** manifest, and **ISO 37001:2025 (Clause 9.2.4)**.
+- **Automated Verification:** Added 6 automated Node.js unit test suites (`tests/verify-core.test.js` — all passing) and aligned `v1.2.0` versioning across SDK, UI, and documentation.
+
+## Evidence from Real Users (Feedback → Features Added)
+
+1. **Site Environmental Compliance Officer:** Tested mobile dispatch and the 12-item checklist outdoors; requested flexible rotation cooldowns for smaller field teams → **Added configurable `14 / 30 / 90` day cooldowns**.
+2. **Project Environmental Auditor:** Tested live photo hashing and tamper detection; requested domain/metadata filtering and handling uncooperative site sign-offs → **Added integrated metadata search/filter modal (`Zone`, `Inspector`, `Sign-Off`) and `REFUSED_TO_SIGN` option**.
+
+## Feasibility & Operations
+
+- **Managed by:** Project environmental compliance teams and site contractors in Al Dhafra.
+- **Operating Cost:** Runs on Cloudflare Pages, Pages Functions, and D1 Free Tier (`$0/month` within free quotas: 100k API requests/day, 5M D1 reads/day) with zero blockchain gas fees or server maintenance.
+
 ## What's New in v1.2.0
 
 - **Oldest-Visit Subset Fallback:** `assignInspector()` restricts full-cooldown fallback strictly to the subset of inspectors with the oldest visit to that zone before applying BigInt modulo.
