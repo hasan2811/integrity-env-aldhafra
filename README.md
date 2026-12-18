@@ -4,7 +4,8 @@
 
 Full Cloudflare architecture (**Cloudflare Pages + Pages Functions + D1 + R2**) powered by the zero-dependency `IntegrityCore` v1.2.0 SHA-256 SDK for Al Dhafra environmental compliance.
 
-- **Live Demo (1-Click Judge Access):** `https://integrity-env-aldhafra.pages.dev/?demo=1`
+- **Live MVP (1-Click Judge Access):** https://integrity-env-aldhafra.pages.dev/?demo=1
+- **Video Demo (YouTube):** https://youtu.be/5qkPjdSBAMc
 - **Demo Credentials:** `tariq@ecoproof.ae` / `EcoProof@2026` (and `noura@ecoproof.ae` / `EcoProof@2026`)
 
 ## Non-Negotiable Guardrails (Do Not Change)
